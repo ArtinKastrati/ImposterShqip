@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imposteri Shqip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Lojë shoqërore me fjalë të fshehta</p>
+          <h1>Imposteri Shqip</h1>
+        </div>
+        <div class="hero-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ndrysho temën">
+            <span id="themeIcon">☾</span>
+            <strong id="themeLabel">Dark</strong>
+          </button>
+          <div class="stats-panel" aria-label="Statistikat">
+            <div>
+              <span id="civilWins">0</span>
+              <small>Fitore Civilët</small>
+            </div>
+            <div>
+              <span id="imposterWins">0</span>
+              <small>Fitore Imposteri</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen active" id="setupScreen">
+        <div class="setup-grid">
+          <div class="panel primary-panel">
+            <label for="playerCount">Numri i lojtarëve</label>
+            <div class="number-row">
+              <button class="icon-button" id="decreasePlayers" aria-label="Ule numrin">−</button>
+              <input id="playerCount" type="number" min="3" max="20" value="6" />
+              <button class="icon-button" id="increasePlayers" aria-label="Rrite numrin">+</button>
+            </div>
+            <p class="hint">Lejohen 3 deri në 20 pjesëmarrës.</p>
+          </div>
+
+          <div class="panel">
+            <label for="timerSelect">Koha e diskutimit</label>
+            <div class="segmented" id="timerChoices">
+              <button class="segment active" data-time="30">30s</button>
+              <button class="segment" data-time="60">60s</button>
+              <button class="segment" data-time="120">120s</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel names-panel">
+          <div class="panel-heading">
+            <div>
+              <label>Emrat e lojtarëve</label>
+              <p class="hint">Lëri bosh për emra automatikë si Lojtari 1.</p>
+            </div>
+            <button class="secondary-action compact-action" id="clearNames" type="button">Pastro</button>
+          </div>
+          <div class="player-names" id="playerNames"></div>
+        </div>
+
+        <div class="panel filter-panel">
+          <div class="panel-heading">
+            <div>
+              <label>Filtrimi i Temave</label>
+              <p class="hint">Aktivizo vetëm kategoritë që dëshironi të përdoren në raund.</p>
+            </div>
+            <div class="filter-actions">
+              <button class="secondary-action compact-action" id="selectAllThemes" type="button">Zgjidh të Gjitha</button>
+              <button class="secondary-action compact-action" id="clearAllThemes" type="button">Hiq të Gjitha</button>
+            </div>
+          </div>
+          <div class="theme-grid" id="themeFilters"></div>
+          <p class="warning hidden" id="themeWarning">Zgjidh të paktën një kategori për të filluar lojën.</p>
+        </div>
+
+        <button class="main-action" id="startGame">Fillo lojën</button>
+      </section>
+
+      <section class="screen" id="revealScreen">
+        <div class="round-top">
+          <div>
+            <p class="eyebrow">Tema e raundit</p>
+            <h2 id="roundTheme">-</h2>
+          </div>
+          <div class="pill" id="playerProgress">Lojtari 1/6</div>
+        </div>
+
+        <div class="word-card">
+          <p id="revealInstruction">Lojtari 1, kliko për ta parë fjalën.</p>
+          <div class="secret-word blurred" id="secretWord">••••••</div>
+          <button class="main-action" id="revealWord">Shiko fjalën</button>
+          <button class="secondary-action hidden" id="nextPlayer">Fshi dhe kalo më tej</button>
+        </div>
+      </section>
+
+      <section class="screen" id="discussionScreen">
+        <div class="discussion-card">
+          <p class="eyebrow">Diskutim</p>
+          <div class="timer" id="timerDisplay">00:30</div>
+          <div class="timer-bar"><span id="timerBar"></span></div>
+          <div class="button-row">
+            <button class="secondary-action" id="pauseTimer">Pauzë</button>
+            <button class="main-action" id="goToVote">Voto</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="voteScreen">
+        <div class="round-top">
+          <div>
+            <p class="eyebrow">Votimi</p>
+            <h2>Zgjidhni lojtarin që dyshoni</h2>
+          </div>
+        </div>
+        <div class="vote-grid" id="voteGrid"></div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true">
+      <div class="modal">
+        <p class="eyebrow">Rezultati</p>
+        <h2 id="winnerText">-</h2>
+        <div class="result-list">
+          <div><span>Imposteri</span><strong id="resultImposter">-</strong></div>
+          <div><span>Fjala e civilëve</span><strong id="resultCivilWord">-</strong></div>
+          <div><span>Fjala e imposterit</span><strong id="resultImposterWord">-</strong></div>
+        </div>
+        <div class="button-row">
+          <button class="secondary-action" id="closeResult">Mbyll</button>
+          <button class="main-action" id="playAgain">Luaj përsëri</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
