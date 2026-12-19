@@ -2,59 +2,84 @@
 <html lang="sq">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Imposteri Shqip – lojë shoqërore Pass &amp; Play në gjuhën shqipe. Gjeni imposterin para se ai të zbulojë fjalën!" />
+    <meta name="theme-color" content="#101113" />
     <title>Imposteri Shqip</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
     <main class="app-shell">
-      <section class="hero">
-        <div>
+      <header class="hero">
+        <div class="brand">
           <p class="eyebrow">Lojë shoqërore me fjalë të fshehta</p>
-          <h1>Imposteri Shqip</h1>
+          <h1>Imposteri <span>Shqip</span></h1>
         </div>
         <div class="hero-actions">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ndrysho temën">
-            <span id="themeIcon">☾</span>
-            <strong id="themeLabel">Dark</strong>
-          </button>
+          <div class="toolbar">
+            <button class="tool-button" id="rulesButton" type="button" aria-label="Rregullat e lojës" title="Rregullat">?</button>
+            <button class="tool-button" id="leaderboardButton" type="button" aria-label="Tabela e pikëve" title="Tabela e pikëve">🏆</button>
+            <button class="tool-button" id="soundToggle" type="button" aria-label="Tingujt" title="Tingujt">🔊</button>
+            <button class="tool-button" id="themeToggle" type="button" aria-label="Ndrysho temën" title="Ndrysho temën">☾</button>
+          </div>
           <div class="stats-panel" aria-label="Statistikat">
-            <div>
+            <div class="stat civil">
               <span id="civilWins">0</span>
               <small>Fitore Civilët</small>
             </div>
-            <div>
+            <div class="stat imposter">
               <span id="imposterWins">0</span>
               <small>Fitore Imposteri</small>
             </div>
+            <div class="stat">
+              <span id="roundsPlayed">0</span>
+              <small>Raunde</small>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      <section class="screen active" id="setupScreen">
+      <!-- SETUP -->
+      <section class="screen active" id="setupScreen" aria-labelledby="setupTitle">
+        <h2 class="sr-only" id="setupTitle">Cilësimet e lojës</h2>
+
         <div class="setup-grid">
-          <div class="panel primary-panel">
-            <label for="playerCount">Numri i lojtarëve</label>
-            <div class="number-row">
-              <button class="icon-button" id="decreasePlayers" aria-label="Ule numrin">−</button>
-              <input id="playerCount" type="number" min="3" max="20" value="6" />
-              <button class="icon-button" id="increasePlayers" aria-label="Rrite numrin">+</button>
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <label for="playerCount">Lojtarët</label>
+                <p class="hint">3 deri në 20 pjesëmarrës.</p>
+              </div>
             </div>
-            <p class="hint">Lejohen 3 deri në 20 pjesëmarrës.</p>
+            <div class="number-row">
+              <button class="icon-button" id="decreasePlayers" type="button" aria-label="Ule numrin e lojtarëve">−</button>
+              <input id="playerCount" type="number" inputmode="numeric" min="3" max="20" value="6" />
+              <button class="icon-button" id="increasePlayers" type="button" aria-label="Rrite numrin e lojtarëve">+</button>
+            </div>
           </div>
 
           <div class="panel">
-            <label for="timerSelect">Koha e diskutimit</label>
-            <div class="segmented" id="timerChoices">
-              <button class="segment active" data-time="30">30s</button>
-              <button class="segment" data-time="60">60s</button>
-              <button class="segment" data-time="120">120s</button>
+            <div class="panel-heading">
+              <div>
+                <label for="imposterCount">Imposterë</label>
+                <p class="hint" id="imposterHint">Maksimumi varet nga numri i lojtarëve.</p>
+              </div>
+            </div>
+            <div class="number-row">
+              <button class="icon-button" id="decreaseImposters" type="button" aria-label="Ule numrin e imposterëve">−</button>
+              <input id="imposterCount" type="number" inputmode="numeric" min="1" max="3" value="1" readonly />
+              <button class="icon-button" id="increaseImposters" type="button" aria-label="Rrite numrin e imposterëve">+</button>
             </div>
           </div>
         </div>
@@ -63,87 +88,315 @@
           <div class="panel-heading">
             <div>
               <label>Emrat e lojtarëve</label>
-              <p class="hint">Lëri bosh për emra automatikë si Lojtari 1.</p>
+              <p class="hint">Lëri bosh për emra automatikë. Emrat ruhen për herën tjetër.</p>
             </div>
-            <button class="secondary-action compact-action" id="clearNames" type="button">Pastro</button>
+            <div class="filter-actions">
+              <button class="secondary-action compact-action" id="shuffleNames" type="button">🔀 Përziej</button>
+              <button class="secondary-action compact-action" id="clearNames" type="button">Pastro</button>
+            </div>
           </div>
           <div class="player-names" id="playerNames"></div>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <div>
+              <label>Rregullat e raundit</label>
+              <p class="hint">Përshtat lojën sipas grupit tuaj.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="setting">
+              <span class="setting-label">Mënyra e lojës</span>
+              <div class="segmented two" id="modeChoices" role="radiogroup" aria-label="Mënyra e lojës">
+                <button class="segment" type="button" data-mode="similar" role="radio">
+                  <strong>Fjalë e ngjashme</strong>
+                  <small>Imposteri merr fjalë të afërt dhe nuk e di që është imposter.</small>
+                </button>
+                <button class="segment" type="button" data-mode="blank" role="radio">
+                  <strong>Pa fjalë</strong>
+                  <small>Imposteri e di rolin, por nuk e merr fjalën.</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting">
+              <span class="setting-label">Koha e diskutimit</span>
+              <div class="segmented" id="timerChoices" role="radiogroup" aria-label="Koha e diskutimit">
+                <button class="segment" type="button" data-time="30" role="radio">30s</button>
+                <button class="segment" type="button" data-time="60" role="radio">1 min</button>
+                <button class="segment" type="button" data-time="120" role="radio">2 min</button>
+                <button class="segment" type="button" data-time="180" role="radio">3 min</button>
+                <button class="segment" type="button" data-time="300" role="radio">5 min</button>
+                <button class="segment" type="button" data-time="0" role="radio">∞</button>
+              </div>
+            </div>
+
+            <div class="setting">
+              <span class="setting-label">Votimi</span>
+              <div class="segmented two" id="voteChoices" role="radiogroup" aria-label="Mënyra e votimit">
+                <button class="segment" type="button" data-vote="group" role="radio">
+                  <strong>Në grup</strong>
+                  <small>Bini dakord dhe zgjidhni një lojtar.</small>
+                </button>
+                <button class="segment" type="button" data-vote="secret" role="radio">
+                  <strong>Votim sekret</strong>
+                  <small>Secili voton fshehurazi me radhë.</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting toggles">
+              <label class="toggle-row">
+                <span>
+                  <strong>Shfaq temën e raundit</strong>
+                  <small>Të gjithë e shohin kategorinë.</small>
+                </span>
+                <input type="checkbox" id="showThemeToggle" />
+                <span class="switch"></span>
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Shansi i fundit</strong>
+                  <small>Imposteri i kapur mund ta gjejë fjalën dhe të fitojë.</small>
+                </span>
+                <input type="checkbox" id="lastChanceToggle" />
+                <span class="switch"></span>
+              </label>
+            </div>
+          </div>
         </div>
 
         <div class="panel filter-panel">
           <div class="panel-heading">
             <div>
-              <label>Filtrimi i Temave</label>
-              <p class="hint">Aktivizo vetëm kategoritë që dëshironi të përdoren në raund.</p>
+              <label>Temat</label>
+              <p class="hint" id="themeSummary">Aktivizo kategoritë që dëshironi të përdoren.</p>
             </div>
             <div class="filter-actions">
-              <button class="secondary-action compact-action" id="selectAllThemes" type="button">Zgjidh të Gjitha</button>
-              <button class="secondary-action compact-action" id="clearAllThemes" type="button">Hiq të Gjitha</button>
+              <button class="secondary-action compact-action" id="customWordsButton" type="button">✏️ Fjalët e mia</button>
+              <button class="secondary-action compact-action" id="selectAllThemes" type="button">Të gjitha</button>
+              <button class="secondary-action compact-action" id="clearAllThemes" type="button">Asnjë</button>
             </div>
           </div>
           <div class="theme-grid" id="themeFilters"></div>
           <p class="warning hidden" id="themeWarning">Zgjidh të paktën një kategori për të filluar lojën.</p>
         </div>
 
-        <button class="main-action" id="startGame">Fillo lojën</button>
+        <div class="start-bar">
+          <button class="main-action big" id="startGame" type="button">Fillo lojën</button>
+        </div>
       </section>
 
-      <section class="screen" id="revealScreen">
+      <!-- REVEAL -->
+      <section class="screen" id="revealScreen" aria-labelledby="roundTheme">
         <div class="round-top">
           <div>
             <p class="eyebrow">Tema e raundit</p>
             <h2 id="roundTheme">-</h2>
           </div>
-          <div class="pill" id="playerProgress">Lojtari 1/6</div>
+          <div class="round-top-actions">
+            <div class="pill" id="playerProgress">1/6</div>
+            <button class="quit-button" type="button" data-quit>Dil</button>
+          </div>
         </div>
+
+        <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
 
         <div class="word-card">
-          <p id="revealInstruction">Lojtari 1, kliko për ta parë fjalën.</p>
-          <div class="secret-word blurred" id="secretWord">••••••</div>
-          <button class="main-action" id="revealWord">Shiko fjalën</button>
-          <button class="secondary-action hidden" id="nextPlayer">Fshi dhe kalo më tej</button>
+          <p class="pass-label" id="passLabel">Jepja pajisjen</p>
+          <h3 class="player-turn" id="playerTurn">Lojtari 1</h3>
+
+          <button class="flip-card" id="flipCard" type="button" aria-label="Kthe kartën për të parë fjalën">
+            <span class="flip-inner">
+              <span class="flip-face flip-front">
+                <span class="card-mark">?</span>
+                <span class="card-hint">Prek për ta parë fjalën</span>
+              </span>
+              <span class="flip-face flip-back" id="cardBack">
+                <span class="card-role" id="cardRole">Fjala jote</span>
+                <span class="secret-word" id="secretWord">••••</span>
+                <span class="card-sub" id="cardSub"></span>
+              </span>
+            </span>
+          </button>
+
+          <p class="reveal-instruction" id="revealInstruction">Sigurohu që askush tjetër nuk po shikon.</p>
+          <button class="main-action" id="revealWord" type="button">Shiko fjalën</button>
+          <button class="secondary-action hidden" id="nextPlayer" type="button">Fshihe dhe kalo më tej</button>
         </div>
       </section>
 
-      <section class="screen" id="discussionScreen">
-        <div class="discussion-card">
-          <p class="eyebrow">Diskutim</p>
-          <div class="timer" id="timerDisplay">00:30</div>
-          <div class="timer-bar"><span id="timerBar"></span></div>
-          <div class="button-row">
-            <button class="secondary-action" id="pauseTimer">Pauzë</button>
-            <button class="main-action" id="goToVote">Voto</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="screen" id="voteScreen">
+      <!-- DISCUSSION -->
+      <section class="screen" id="discussionScreen" aria-labelledby="discussionTitle">
         <div class="round-top">
           <div>
-            <p class="eyebrow">Votimi</p>
-            <h2>Zgjidhni lojtarin që dyshoni</h2>
+            <p class="eyebrow" id="discussionRound">Raundi 1</p>
+            <h2 id="discussionTitle">Diskutim</h2>
+          </div>
+          <div class="round-top-actions">
+            <div class="pill" id="discussionTheme">-</div>
+            <button class="quit-button" type="button" data-quit>Dil</button>
           </div>
         </div>
+
+        <div class="discussion-layout">
+          <div class="discussion-card">
+            <div class="timer-ring" id="timerRing">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+                <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="54"></circle>
+              </svg>
+              <div class="timer" id="timerDisplay" role="timer" aria-live="off">00:30</div>
+            </div>
+            <p class="timer-status" id="timerStatus" aria-live="polite">Secili thotë një fjalë që lidhet me fjalën e tij.</p>
+            <div class="button-row">
+              <button class="secondary-action" id="pauseTimer" type="button">Pauzë</button>
+              <button class="secondary-action" id="addTime" type="button">+30s</button>
+              <button class="main-action" id="goToVote" type="button">Voto</button>
+            </div>
+          </div>
+
+          <aside class="panel order-panel">
+            <p class="eyebrow">Rendi i folësve</p>
+            <p class="hint first-speaker" id="firstSpeaker">-</p>
+            <ol class="speaker-list" id="speakerList"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VOTE -->
+      <section class="screen" id="voteScreen" aria-labelledby="voteTitle">
+        <div class="round-top">
+          <div>
+            <p class="eyebrow" id="voteEyebrow">Votimi</p>
+            <h2 id="voteTitle">Kush është imposteri?</h2>
+          </div>
+          <div class="round-top-actions">
+            <button class="quit-button" type="button" data-quit>Dil</button>
+          </div>
+        </div>
+
+        <div class="vote-cover hidden" id="voteCover">
+          <p class="pass-label">Jepja pajisjen</p>
+          <h3 class="player-turn" id="voteCoverName">-</h3>
+          <p class="hint">Voto fshehurazi. Askush tjetër të mos shikojë.</p>
+          <button class="main-action" id="voteCoverButton" type="button">Jam gati të votoj</button>
+        </div>
+
+        <p class="hint vote-hint" id="voteHint">Zgjidhni lojtarin që dyshoni.</p>
         <div class="vote-grid" id="voteGrid"></div>
+        <div class="tally hidden" id="tally"></div>
+        <div class="button-row vote-actions" id="voteActions">
+          <button class="secondary-action" id="backToDiscussion" type="button">Kthehu te diskutimi</button>
+          <button class="secondary-action" id="skipVote" type="button">Askush (kalo raundin)</button>
+        </div>
       </section>
     </main>
 
-    <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true">
+    <!-- ELIMINATION / RESULT MODAL -->
+    <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="winnerText">
       <div class="modal">
-        <p class="eyebrow">Rezultati</p>
+        <p class="eyebrow" id="resultEyebrow">Rezultati</p>
         <h2 id="winnerText">-</h2>
-        <div class="result-list">
-          <div><span>Imposteri</span><strong id="resultImposter">-</strong></div>
+        <p class="result-sub" id="resultSub"></p>
+
+        <div class="guess-box hidden" id="guessBox">
+          <p><strong id="guessName">Imposteri</strong> ka një shans të fundit: thuaj fjalën e civilëve me zë të lartë!</p>
+          <div class="button-row">
+            <button class="secondary-action danger" id="guessWrong" type="button">❌ Gabim</button>
+            <button class="main-action" id="guessRight" type="button">✅ E gjeti</button>
+          </div>
+        </div>
+
+        <div class="result-list hidden" id="resultList">
+          <div><span>Imposter</span><strong id="resultImposter">-</strong></div>
           <div><span>Fjala e civilëve</span><strong id="resultCivilWord">-</strong></div>
           <div><span>Fjala e imposterit</span><strong id="resultImposterWord">-</strong></div>
         </div>
-        <div class="button-row">
-          <button class="secondary-action" id="closeResult">Mbyll</button>
-          <button class="main-action" id="playAgain">Luaj përsëri</button>
+
+        <div class="points-list hidden" id="pointsList"></div>
+
+        <div class="button-row" id="resultActions">
+          <button class="secondary-action" id="closeResult" type="button">Cilësimet</button>
+          <button class="main-action" id="playAgain" type="button">Raund i ri</button>
+        </div>
+        <div class="button-row hidden" id="continueActions">
+          <button class="main-action" id="continueRound" type="button">Vazhdo diskutimin</button>
         </div>
       </div>
     </div>
 
+    <!-- CONFIRM MODAL -->
+    <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal small">
+        <h2 id="confirmTitle">Je i sigurt?</h2>
+        <p class="result-sub" id="confirmText"></p>
+        <div class="button-row">
+          <button class="secondary-action" id="confirmNo" type="button">Anulo</button>
+          <button class="main-action" id="confirmYes" type="button">Po</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RULES MODAL -->
+    <div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="modal scroll">
+        <p class="eyebrow">Si luhet</p>
+        <h2 id="rulesTitle">Rregullat</h2>
+        <ol class="rules-list">
+          <li><strong>Shpërndarja.</strong> Pajisja kalon dorë më dorë. Secili lojtar sheh fshehurazi fjalën e tij dhe e fsheh para se ta japë.</li>
+          <li><strong>Civilët</strong> marrin të gjithë të njëjtën fjalë. <strong>Imposteri</strong> merr një fjalë të ngjashme (ose asnjë fjalë në mënyrën <em>Pa fjalë</em>).</li>
+          <li><strong>Diskutimi.</strong> Me radhë, secili thotë një fjalë ose fjali të shkurtër që lidhet me fjalën e tij – mjaftueshëm për të treguar se e di, por jo aq sa ta zbulojë.</li>
+          <li><strong>Votimi.</strong> Në fund votoni kë dyshoni. Lojtari me më shumë vota eliminohet dhe roli i tij zbulohet.</li>
+          <li><strong>Fitorja.</strong> Civilët fitojnë kur eliminohen të gjithë imposterët. Imposterët fitojnë kur janë po aq sa civilët e mbetur.</li>
+          <li><strong>Shansi i fundit.</strong> Nëse imposteri kapet, mund të thotë fjalën e civilëve. Nëse e gjen, imposterët fitojnë!</li>
+        </ol>
+        <div class="rules-points">
+          <p class="eyebrow">Pikët</p>
+          <p>Civil fitues: <strong>+1</strong> · Imposter fitues: <strong>+3</strong> · Imposter që gjen fjalën: <strong>+1 bonus</strong></p>
+        </div>
+        <p class="hint">Shkurtesa: <kbd>Hapësirë</kbd> ose <kbd>Enter</kbd> për të parë/kaluar fjalën, <kbd>Esc</kbd> për të mbyllur dritaret.</p>
+        <div class="button-row">
+          <button class="main-action" data-close type="button">Kuptova</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD MODAL -->
+    <div class="modal-backdrop hidden" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+      <div class="modal scroll">
+        <p class="eyebrow">Statistikat</p>
+        <h2 id="leaderboardTitle">Tabela e pikëve</h2>
+        <div class="leaderboard" id="leaderboardList"></div>
+        <p class="eyebrow history-title">Raundet e fundit</p>
+        <div class="history" id="historyList"></div>
+        <div class="button-row">
+          <button class="secondary-action danger" id="resetStats" type="button">Fshi statistikat</button>
+          <button class="main-action" data-close type="button">Mbyll</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM WORDS MODAL -->
+    <div class="modal-backdrop hidden" id="customModal" role="dialog" aria-modal="true" aria-labelledby="customTitle">
+      <div class="modal scroll">
+        <p class="eyebrow">Kategori e personalizuar</p>
+        <h2 id="customTitle">Fjalët e mia</h2>
+        <p class="result-sub">Një çift për rresht: <code>fjala e civilëve, fjala e imposterit</code>. Nëse shkruan vetëm një fjalë, imposteri merr një fjalë tjetër nga lista jote.</p>
+        <textarea id="customWords" rows="9" spellcheck="false" placeholder="Plazh, Rërë&#10;Dasëm, Nuse&#10;Durrës, Det"></textarea>
+        <p class="hint" id="customCount">0 fjalë</p>
+        <div class="button-row">
+          <button class="secondary-action" data-close type="button">Anulo</button>
+          <button class="main-action" id="saveCustomWords" type="button">Ruaj</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="words.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,0 +1,15 @@
+{
+  "name": "Imposteri Shqip",
+  "short_name": "Imposteri",
+  "description": "Lojë shoqërore Pass & Play në gjuhën shqipe.",
+  "lang": "sq",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
