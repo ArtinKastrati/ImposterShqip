@@ -10,7 +10,8 @@ const STORAGE = {
   players: "imposteriShqipPlayers",
   history: "imposteriShqipHistory",
   used: "imposteriShqipUsedPairs",
-  custom: "imposteriShqipCustomWords"
+  custom: "imposteriShqipCustomWords",
+  known: "imposteriShqipKnownThemes"
 };
 
 const CUSTOM_THEME = "Fjalët e mia";
@@ -28,7 +29,7 @@ const THEME_META = {
   "Kafshë": { icon: "🦊" },
   "Qytete": { icon: "🏙️" },
   "Filma": { icon: "🎬" },
-  "Lojëra": { icon: "🎮", label: "Lojëra Video" },
+  "Lojëra": { icon: "🎮", label: "Lojëra (video & tavoline)" },
   "Natyrë": { icon: "🌲" },
   "Automjete": { icon: "🚗" },
   "Vende dhe Shtete": { icon: "🌍" },
@@ -37,9 +38,19 @@ const THEME_META = {
   "Personazhe të njohur": { icon: "⭐" },
   "Marka": { icon: "🏷️" },
   "Muzikë": { icon: "🎵" },
+  "Shtëpi": { icon: "🛋️" },
+  "Veshje": { icon: "👕" },
+  "Shqipëri & Kosovë": { icon: "🦅" },
   "Të tjera": { icon: "🎲" },
   [CUSTOM_THEME]: { icon: "✏️" }
 };
+
+// Kategoritë e versionit të parë – për të aktivizuar automatikisht të rejat te lojtarët e vjetër.
+const LEGACY_THEMES = [
+  "Ushqime", "Sporte", "Teknologji", "Shkollë", "Profesione", "Kafshë", "Qytete", "Filma", "Lojëra",
+  "Natyrë", "Automjete", "Vende dhe Shtete", "Klube Futbolli", "Seriale", "Personazhe të njohur",
+  "Marka", "Muzikë", "Të tjera"
+];
 
 const DEFAULT_SETTINGS = {
   players: 6,
@@ -49,8 +60,33 @@ const DEFAULT_SETTINGS = {
   vote: "group",
   showTheme: true,
   lastChance: true,
+  hiddenCount: false,
+  imposterHint: false,
   sound: true
 };
+
+const QUESTION_PROMPTS = [
+  "Ku mund ta gjesh zakonisht?",
+  "Sa i madh është – më i madh apo më i vogël se një karrige?",
+  "Çfarë ngjyre të vjen ndër mend?",
+  "A e përdor çdo ditë?",
+  "Me çfarë stine e lidh?",
+  "Sa kushton afërsisht?",
+  "Kush e përdor më shumë – fëmijët apo të rriturit?",
+  "Çfarë tingulli ose ere ka?",
+  "A mund ta mbash në dorë?",
+  "Ku e ke parë herën e fundit?",
+  "Me çfarë emocioni e lidh?",
+  "Nëse do ishte film, çfarë zhanri do ishte?",
+  "A ekziston në Shqipëri apo në Kosovë?",
+  "Çfarë do bëje me të në një ishull të shkretë?",
+  "A është i/e vjetër apo i/e ri/re?",
+  "Përshkruaje me një folje.",
+  "Me cilin nga lojtarët e lidh?",
+  "Çfarë do ishte e kundërta e tij/saj?",
+  "A është më shumë për verë apo për dimër?",
+  "Sa shkronja ka fjala jote – shumë apo pak? (Mos e thuaj numrin!)"
+];
 
 /* ---------- Ndihmës ---------- */
 
@@ -143,6 +179,19 @@ const els = {
   startGame: $("startGame"),
   showThemeToggle: $("showThemeToggle"),
   lastChanceToggle: $("lastChanceToggle"),
+  hiddenCountToggle: $("hiddenCountToggle"),
+  imposterHintToggle: $("imposterHintToggle"),
+  promptCard: $("promptCard"),
+  promptText: $("promptText"),
+  peekModal: $("peekModal"),
+  peekPick: $("peekPick"),
+  peekGrid: $("peekGrid"),
+  peekShow: $("peekShow"),
+  peekFor: $("peekFor"),
+  peekWord: $("peekWord"),
+  peekSub: $("peekSub"),
+  summaryBox: $("summaryBox"),
+  summaryList: $("summaryList"),
   civilWins: $("civilWins"),
   imposterWins: $("imposterWins"),
   roundsPlayed: $("roundsPlayed"),
@@ -241,6 +290,8 @@ let allowedThemes = loadAllowedThemes();
 
 let game = null;
 let timerId = null;
+let wakeLock = null;
+let lastPrompt = -1;
 let audioContext = null;
 let confirmAction = null;
 let toastTimer = null;
@@ -281,8 +332,15 @@ function getThemeNames() {
 
 function loadAllowedThemes() {
   const saved = readJSON(STORAGE.allowed, null);
+  const known = readJSON(STORAGE.known, null);
   const valid = getThemeNames();
-  return Array.isArray(saved) ? saved.filter((theme) => valid.includes(theme)) : wordBank.map((c) => c.theme);
+  const builtIn = wordBank.map((category) => category.theme);
+  writeJSON(STORAGE.known, builtIn);
+  if (!Array.isArray(saved)) return builtIn;
+  // Kategoritë e reja që nuk ekzistonin herën e fundit aktivizohen automatikisht.
+  const previous = Array.isArray(known) ? known : LEGACY_THEMES;
+  const fresh = builtIn.filter((theme) => !previous.includes(theme));
+  return [...new Set([...saved, ...fresh])].filter((theme) => valid.includes(theme));
 }
 
 function saveAllowedThemes() {
@@ -332,6 +390,10 @@ function pickWords(categories) {
   writeJSON(STORAGE.used, [...usedPairs]);
 
   let [civilWord, imposterWord] = pair;
+  // Çiftet e lojës janë simetrike: ndërro rastësisht se kush merr cilën fjalë.
+  if (!pool.category.custom && randomInt(2) === 1) {
+    [civilWord, imposterWord] = [imposterWord, civilWord];
+  }
   if (!imposterWord) {
     const others = pool.category.pairs.map((p) => p[0]).filter((word) => word !== civilWord);
     imposterWord = others.length ? randomItem(others) : "?";
@@ -435,7 +497,9 @@ function renderImposterControl() {
   $("decreasePlayers").disabled = settings.players <= MIN_PLAYERS;
   $("increasePlayers").disabled = settings.players >= MAX_PLAYERS;
   const civils = settings.players - settings.imposters;
-  els.imposterHint.textContent = `${civils} civilë kundër ${settings.imposters} ${plural(settings.imposters, "imposteri", "imposterëve")} · maks. ${max}`;
+  els.imposterHint.textContent = settings.hiddenCount
+    ? `1 deri në ${settings.imposters} imposterë (numër i fshehtë) · maks. ${max}`
+    : `${civils} civilë kundër ${settings.imposters} ${plural(settings.imposters, "imposteri", "imposterëve")} · maks. ${max}`;
 }
 
 /* ---------- Cilësimet ---------- */
@@ -454,6 +518,8 @@ function renderSettings() {
   renderSegments("voteChoices", "vote", settings.vote);
   els.showThemeToggle.checked = settings.showTheme;
   els.lastChanceToggle.checked = settings.lastChance;
+  els.hiddenCountToggle.checked = settings.hiddenCount;
+  els.imposterHintToggle.checked = settings.imposterHint;
   els.soundToggle.textContent = settings.sound ? "🔊" : "🔇";
   els.soundToggle.setAttribute("aria-pressed", String(settings.sound));
 }
@@ -590,7 +656,8 @@ function startGame() {
 
   const names = uniqueNames(getPlayerNames(true));
   const count = names.length;
-  const imposterTotal = clamp(settings.imposters, 1, maxImposters(count));
+  const imposterMax = clamp(settings.imposters, 1, maxImposters(count));
+  const imposterTotal = settings.hiddenCount ? 1 + randomInt(imposterMax) : imposterMax;
   const imposterSet = new Set(shuffle([...Array(count).keys()]).slice(0, imposterTotal));
   const words = pickWords(categories);
 
@@ -602,6 +669,7 @@ function startGame() {
       seen: false
     })),
     mode: settings.mode,
+    hiddenCount: settings.hiddenCount,
     theme: words.theme,
     civilWord: words.civilWord,
     imposterWord: words.imposterWord,
@@ -620,6 +688,7 @@ function startGame() {
   prepareReveal();
   showScreen("reveal");
   playMelody([[523, 0], [659, 0.1], [784, 0.2]]);
+  requestWakeLock();
 }
 
 /* ---------- Shpërndarja e fjalëve ---------- */
@@ -653,24 +722,12 @@ function prepareReveal() {
 function revealWord() {
   if (!game || game.revealed) return;
   const player = game.players[game.revealIndex];
-  const isImposter = player.role === "imposter";
-  const blankImposter = isImposter && game.mode === "blank";
-  const themeText = `Tema: ${themeLabel(game.theme)}`;
+  const card = cardContent(player);
 
-  els.cardBack.classList.toggle("is-imposter", blankImposter);
-  if (blankImposter) {
-    els.cardRole.textContent = "Ti je";
-    els.secretWord.textContent = "IMPOSTERI";
-    const partners = game.players.filter((p) => p.role === "imposter" && p !== player).map((p) => p.name);
-    els.cardSub.textContent = [
-      settings.showTheme ? themeText : "Mos u zbulo!",
-      partners.length ? `Partner: ${partners.join(", ")}` : ""
-    ].filter(Boolean).join(" · ");
-  } else {
-    els.cardRole.textContent = "Fjala jote";
-    els.secretWord.textContent = isImposter ? game.imposterWord : game.civilWord;
-    els.cardSub.textContent = settings.showTheme ? themeText : "";
-  }
+  els.cardBack.classList.toggle("is-imposter", card.imposter);
+  els.cardRole.textContent = card.role;
+  els.secretWord.textContent = card.word;
+  els.cardSub.textContent = card.sub;
   fitSecretWord();
 
   game.revealed = true;
@@ -683,6 +740,32 @@ function revealWord() {
   setTimeout(() => els.nextPlayer.focus({ preventScroll: true }), 60);
   playTone(620 + game.revealIndex * 14, 0.1);
   vibrate(30);
+}
+
+function cardContent(player) {
+  const isImposter = player.role === "imposter";
+  const themeText = settings.showTheme ? `Tema: ${themeLabel(game.theme)}` : "";
+
+  if (isImposter && game.mode === "blank") {
+    const partners = game.players.filter((p) => p.role === "imposter" && p !== player).map((p) => p.name);
+    return {
+      imposter: true,
+      role: "Ti je",
+      word: "IMPOSTERI",
+      sub: [
+        themeText || "Mos u zbulo!",
+        settings.imposterHint ? `Ndihmë: ${game.imposterWord}` : "",
+        partners.length ? `Partner: ${partners.join(", ")}` : ""
+      ].filter(Boolean).join(" · ")
+    };
+  }
+
+  return {
+    imposter: false,
+    role: "Fjala jote",
+    word: isImposter ? game.imposterWord : game.civilWord,
+    sub: themeText
+  };
 }
 
 function fitSecretWord() {
@@ -742,6 +825,7 @@ function startDiscussion() {
   els.pauseTimer.textContent = "Pauzë";
   els.addTime.classList.toggle("hidden", total === 0);
   els.goToVote.classList.remove("pulse");
+  els.promptCard.classList.add("hidden");
 
   const starter = game.players[game.order[0]];
   els.firstSpeaker.textContent = `🎤 ${starter.name} fillon i pari, pastaj vazhdoni me radhë.`;
@@ -990,6 +1074,7 @@ function skipVote() {
 function eliminate(index) {
   const player = game.players[index];
   player.alive = false;
+  player.outRound = game.round;
   game.lastEliminated = index;
 
   const alive = alivePlayers();
@@ -1013,7 +1098,9 @@ function eliminate(index) {
 
   if (impostersLeft === 0) {
     if (settings.lastChance) {
-      els.resultSub.textContent = "Të gjithë imposterët u kapën… por loja nuk ka mbaruar ende!";
+      els.resultSub.textContent = game.hiddenCount
+        ? "Ky ishte imposteri i fundit… por loja nuk ka mbaruar ende!"
+        : "Të gjithë imposterët u kapën… por loja nuk ka mbaruar ende!";
       els.guessName.textContent = player.name;
       els.guessBox.classList.remove("hidden");
       els.resultActions.classList.add("hidden");
@@ -1029,9 +1116,15 @@ function eliminate(index) {
     return;
   }
 
-  els.resultSub.textContent = wasImposter
-    ? `Mbeten edhe ${impostersLeft} ${plural(impostersLeft, "imposter", "imposterë")} mes ${alive.length} lojtarëve.`
-    : `Imposteri është ende mes jush! Mbeten ${alive.length} lojtarë.`;
+  if (game.hiddenCount) {
+    els.resultSub.textContent = wasImposter
+      ? `Mund të ketë ende imposterë mes ${alive.length} lojtarëve… apo jo? 🤔`
+      : `Imposteri është ende mes jush! Mbeten ${alive.length} lojtarë.`;
+  } else {
+    els.resultSub.textContent = wasImposter
+      ? `Mbeten edhe ${impostersLeft} ${plural(impostersLeft, "imposter", "imposterë")} mes ${alive.length} lojtarëve.`
+      : `Imposteri është ende mes jush! Mbeten ${alive.length} lojtarë.`;
+  }
   els.resultActions.classList.add("hidden");
   els.continueActions.classList.remove("hidden");
 }
@@ -1041,6 +1134,8 @@ function resetResultModal() {
   els.resultList.classList.add("hidden");
   els.pointsList.classList.add("hidden");
   els.continueActions.classList.add("hidden");
+  els.summaryBox.classList.add("hidden");
+  els.summaryBox.open = false;
   els.resultActions.classList.remove("hidden");
   els.resultSub.textContent = "";
   els.winnerText.className = "";
@@ -1112,7 +1207,7 @@ function endGame(winner, guessedBy = null, sub = "") {
   els.continueActions.classList.add("hidden");
   els.resultActions.classList.remove("hidden");
   els.resultList.classList.remove("hidden");
-  els.resultList.querySelector("span").textContent = many ? "Imposterët" : "Imposteri";
+  els.resultList.querySelector("span").textContent = many ? `Imposterët (${imposters.length})` : "Imposteri";
   els.resultImposter.textContent = imposterNames;
   els.resultCivilWord.textContent = game.civilWord;
   els.resultImposterWord.textContent = game.mode === "blank" ? "— (pa fjalë)" : game.imposterWord;
@@ -1125,6 +1220,8 @@ function endGame(winner, guessedBy = null, sub = "") {
     });
   }
 
+  renderSummary();
+  releaseWakeLock();
   openModal(els.resultModal);
   setTimeout(() => els.playAgain.focus({ preventScroll: true }), 60);
 
@@ -1138,8 +1235,114 @@ function endGame(winner, guessedBy = null, sub = "") {
   vibrate([80, 60, 80, 60, 200]);
 }
 
+function renderSummary() {
+  els.summaryList.innerHTML = "";
+  game.players.forEach((player) => {
+    const row = el("div", `summary-row ${player.role}`);
+    const word = player.role === "imposter" && game.mode === "blank" ? "— pa fjalë" : player.role === "imposter" ? game.imposterWord : game.civilWord;
+    const status = player.alive ? "Mbijetoi" : `Eliminuar në raundin ${player.outRound}`;
+    row.append(
+      el("strong", "", player.name),
+      el("span", "summary-role", player.role === "imposter" ? "🕵️ Imposter" : "🙂 Civil"),
+      el("span", "summary-word", word),
+      el("small", "", status)
+    );
+    els.summaryList.appendChild(row);
+  });
+  els.summaryBox.classList.remove("hidden");
+}
+
+async function shareResult() {
+  if (!game) return;
+  const imposters = game.players.filter((p) => p.role === "imposter").map((p) => p.name).join(", ");
+  const text = [
+    `🕵️ Imposteri Shqip – ${els.winnerText.textContent}`,
+    `Tema: ${themeLabel(game.theme)}`,
+    `Fjala e civilëve: ${game.civilWord}`,
+    game.mode === "blank" ? "" : `Fjala e imposterit: ${game.imposterWord}`,
+    `Imposter: ${imposters}`
+  ].filter(Boolean).join("\n");
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "Imposteri Shqip", text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    showToast("Rezultati u kopjua ✓");
+  } catch (error) {
+    if (error?.name !== "AbortError") showToast("Nuk u nda dot");
+  }
+}
+
+/* ---------- Ndihmës gjatë diskutimit ---------- */
+
+function showPrompt() {
+  let index = randomInt(QUESTION_PROMPTS.length);
+  if (index === lastPrompt) index = (index + 1) % QUESTION_PROMPTS.length;
+  lastPrompt = index;
+  els.promptText.textContent = QUESTION_PROMPTS[index];
+  els.promptCard.classList.remove("hidden");
+  els.promptCard.classList.remove("pop");
+  void els.promptCard.offsetWidth;
+  els.promptCard.classList.add("pop");
+  playTone(760, 0.06);
+}
+
+function openPeek() {
+  if (!game) return;
+  els.peekPick.classList.remove("hidden");
+  els.peekShow.classList.add("hidden");
+  els.peekGrid.innerHTML = "";
+  alivePlayers().forEach((player) => {
+    const button = el("button", "vote-button");
+    button.type = "button";
+    const avatar = el("span", "avatar", player.name.trim().charAt(0).toUpperCase() || "?");
+    avatar.style.setProperty("--hue", String((player.index * 47) % 360));
+    button.append(avatar, el("span", "vote-name", player.name));
+    button.addEventListener("click", () => {
+      const card = cardContent(game.players[player.index]);
+      els.peekFor.textContent = `${player.name}, ${card.role.toLowerCase()}:`;
+      els.peekWord.textContent = card.word;
+      els.peekWord.classList.toggle("is-imposter", card.imposter);
+      els.peekSub.textContent = card.sub;
+      els.peekPick.classList.add("hidden");
+      els.peekShow.classList.remove("hidden");
+      vibrate(30);
+    });
+    els.peekGrid.appendChild(button);
+  });
+  openModal(els.peekModal);
+}
+
+function closePeek() {
+  els.peekWord.textContent = "";
+  els.peekSub.textContent = "";
+  closeModal(els.peekModal);
+}
+
+/* ---------- Ekrani ndezur ---------- */
+
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => {
+        wakeLock = null;
+      });
+    }
+  } catch {
+    wakeLock = null;
+  }
+}
+
+function releaseWakeLock() {
+  wakeLock?.release().catch(() => {});
+  wakeLock = null;
+}
+
 function resetToSetup() {
   stopTimer();
+  releaseWakeLock();
   game = null;
   closeModal(els.resultModal);
   showScreen("setup");
@@ -1318,6 +1521,22 @@ els.lastChanceToggle.addEventListener("change", () => {
   settings.lastChance = els.lastChanceToggle.checked;
   saveSettings();
 });
+els.hiddenCountToggle.addEventListener("change", () => {
+  settings.hiddenCount = els.hiddenCountToggle.checked;
+  saveSettings();
+  renderImposterControl();
+});
+els.imposterHintToggle.addEventListener("change", () => {
+  settings.imposterHint = els.imposterHintToggle.checked;
+  saveSettings();
+});
+$("promptButton").addEventListener("click", showPrompt);
+$("peekButton").addEventListener("click", openPeek);
+$("peekClose").addEventListener("click", closePeek);
+$("shareResult").addEventListener("click", shareResult);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && game && !game.finished) requestWakeLock();
+});
 
 els.soundToggle.addEventListener("click", () => {
   settings.sound = !settings.sound;
@@ -1363,9 +1582,9 @@ document.querySelectorAll("[data-close]").forEach((button) => {
 });
 document.querySelectorAll("[data-quit]").forEach((button) => button.addEventListener("click", quitGame));
 
-[els.rulesModal, els.leaderboardModal, els.customModal, els.confirmModal].forEach((modal) => {
+[els.rulesModal, els.leaderboardModal, els.customModal, els.confirmModal, els.peekModal].forEach((modal) => {
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeModal(modal);
+    if (event.target === modal) modal === els.peekModal ? closePeek() : closeModal(modal);
   });
 });
 
@@ -1407,11 +1626,12 @@ els.playAgain.addEventListener("click", startGame);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    const open = [els.confirmModal, els.customModal, els.leaderboardModal, els.rulesModal].find(
+    const open = [els.confirmModal, els.peekModal, els.customModal, els.leaderboardModal, els.rulesModal].find(
       (modal) => !modal.classList.contains("hidden")
     );
     if (open) {
-      closeModal(open);
+      if (open === els.peekModal) closePeek();
+      else closeModal(open);
       if (open === els.confirmModal) confirmAction = null;
     }
     return;

@@ -1566,3 +1566,139 @@ body:not([data-screen="setup"]) .hero-actions {
     overflow-wrap: anywhere;
   }
 }
+
+/* ---------- Discussion helpers ---------- */
+
+.prompt-card {
+  margin: 16px auto 0;
+  max-width: 520px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.1);
+}
+
+.prompt-card span {
+  font-size: 1.5rem;
+}
+
+.prompt-card p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.prompt-card.pop {
+  animation: pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.helper-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.helper-actions .secondary-action {
+  margin-top: 0;
+  min-height: 46px;
+}
+
+/* ---------- Peek ---------- */
+
+.vote-grid.compact {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+.peek-word {
+  margin: 18px 0 6px;
+  padding: 28px 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  background: var(--soft);
+  text-align: center;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.peek-word.is-imposter {
+  color: var(--imposter);
+  border-color: var(--imposter);
+  background: rgba(244, 63, 94, 0.1);
+}
+
+/* ---------- Result summary ---------- */
+
+.summary {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+}
+
+.summary summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  list-style: none;
+}
+
+.summary summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary summary::after {
+  content: "▾";
+  float: right;
+  transition: transform 160ms ease;
+}
+
+.summary[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.summary-list {
+  display: grid;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name role" "word status";
+  gap: 2px 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-strong);
+  border-left: 3px solid var(--accent);
+}
+
+.summary-row.imposter {
+  border-left-color: var(--imposter);
+}
+
+.summary-row strong {
+  grid-area: name;
+}
+
+.summary-role {
+  grid-area: role;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.summary-word {
+  grid-area: word;
+  color: var(--muted);
+}
+
+.summary-row small {
+  grid-area: status;
+  color: var(--muted);
+  text-align: right;
+}

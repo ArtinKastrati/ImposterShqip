@@ -13,13 +13,16 @@ Një lojë **Pass & Play** në gjuhën shqipe për t'u luajtur me miq në të nj
 ## Veçoritë
 
 - **Dy mënyra loje:** *Fjalë e ngjashme* (imposteri nuk e di që është imposter) dhe *Pa fjalë* (imposteri e di rolin).
-- **1–3 imposterë** me raunde eliminimi derisa të ketë një fitues.
+- **1–3 imposterë** me raunde eliminimi derisa të ketë një fitues – ose **numër i fshehtë** imposterësh që askush nuk e di.
+- **Ndihmë për imposterin** (opsionale) në mënyrën *Pa fjalë*.
 - **Votim në grup** ose **votim sekret** me radhë, me numërim votash dhe trajtim barazimesh.
 - **Shansi i fundit** për imposterin e kapur.
 - Kohëmatës rrethor (30s – 5 min ose pa kufi) me pauzë, +30s dhe alarm.
-- Rendi i rastësishëm i folësve.
+- Rendi i rastësishëm i folësve, **ide për pyetje** gjatë diskutimit dhe butoni **Harrova fjalën**.
+- Përmbledhje e plotë në fund (roli dhe fjala e secilit) dhe **ndarje e rezultatit**.
+- Ekrani mbetet i ndezur gjatë lojës.
 - **Tabela e pikëve** për çdo lojtar dhe historiku i raundeve.
-- **18 kategori, 650+ çifte fjalësh**, pa përsëritje derisa të mbarojnë, plus **Fjalët e mia** – kategoria juaj personale.
+- **21 kategori, 720+ çifte fjalësh** – çdo çift ka dy fjalë të së njëjtës kategori (p.sh. *Mollë / Dardhë*), që imposteri të mos e kuptojë menjëherë. Fjalët ndërrohen rastësisht dhe nuk përsëriten derisa të mbarojnë, plus **Fjalët e mia** – kategoria juaj personale.
 - Temë e errët/e çelët, tinguj, dridhje, konfeti, shkurtesa tastiere.
 - Funksionon **pa internet** dhe mund të instalohet si aplikacion (PWA).
 
@@ -31,4 +34,4 @@ Hapni `index.html` në shfletues, ose shërbejeni dosjen me një server statik (
 npx serve .
 ```
 
-Fjalët ndodhen te `words.js` – shtoni lehtësisht kategori ose çifte të reja.
+Fjalët ndodhen te `words.js` – shtoni lehtësisht kategori ose çifte të reja. Rregulli: të dyja fjalët e një çifti duhet të jenë të të njëjtit lloj dhe t'i përshtaten temës.

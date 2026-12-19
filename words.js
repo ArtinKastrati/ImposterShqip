@@ -1,226 +1,259 @@
+/* Banka e fjalëve për Imposteri Shqip.
+   Çdo çift përmban dy fjalë të SË NJËJTËS kategori që ngjajnë mjaftueshëm
+   për t'u ngatërruar, por janë të ndryshme. Loja zgjedh rastësisht se cila
+   fjalë u shkon civilëve dhe cila imposterit, prandaj renditja nuk ka rëndësi. */
+
 const wordBank = [
   {
     theme: "Ushqime",
     pairs: [
-      ["Bukë", "Miell"], ["Djathë", "Qumësht"], ["Mish", "Skare"], ["Peshk", "Limoni"], ["Oriz", "Pilaf"],
-      ["Makarona", "Salcë"], ["Pizza", "Mozzarella"], ["Byrek", "Petë"], ["Sallatë", "Domate"], ["Supë", "Lugë"],
-      ["Qofte", "Mish i grirë"], ["Hamburger", "Patate"], ["Sanduiç", "Proshutë"], ["Akullore", "Vanilje"], ["Tortë", "Qiri"],
-      ["Çokollatë", "Kakao"], ["Kafe", "Sheqer"], ["Çaj", "Mjaltë"], ["Kos", "Fruta"], ["Veze", "Omëletë"],
-      ["Patate", "Furrë"], ["Karrotë", "Supë"], ["Spinaq", "Hekur"], ["Spec", "Djegës"], ["Kastravec", "Turshi"],
-      ["Mollë", "Lëng"], ["Banane", "Smoothie"], ["Portokall", "Vitaminë"], ["Rrush", "Verë"], ["Dardhë", "Reçel"],
-      ["Qershi", "Komposto"], ["Luleshtrydhe", "Krem"], ["Shalqi", "Verë"], ["Pjeper", "Frigorifer"], ["Arrë", "Bakllava"],
-      ["Bajame", "Ëmbëlsirë"], ["Fasule", "Tenxhere"], ["Thjerrëza", "Gjellë"], ["Misër", "Kokoshka"], ["Avokado", "Tost"],
-      ["Kroasant", "Gjalpë"], ["Bakllava", "Sherbet"], ["Petulla", "Mjaltë"], ["Suxhuk", "Skare"], ["Trileçe", "Karamel"],
-      ["Pite", "Spinaq"], ["Lazanja", "Beshamel"], ["Sushi", "Wasabi"], ["Doner", "Mish pule"], ["Gullash", "Paprika"]
+      ["Mollë", "Dardhë"], ["Portokall", "Mandarinë"], ["Limon", "Grejpfrut"], ["Banane", "Ananas"], ["Shalqi", "Pjepër"],
+      ["Qershi", "Vishnje"], ["Luleshtrydhe", "Mjedër"], ["Pjeshkë", "Kajsi"], ["Rrush", "Fik"], ["Kumbull", "Ftua"],
+      ["Domate", "Spec"], ["Kastravec", "Kungulleshkë"], ["Patate", "Karrotë"], ["Qepë", "Hudhër"], ["Spinaq", "Lakër"],
+      ["Fasule", "Thjerrëza"], ["Bizele", "Misër"], ["Oriz", "Makarona"], ["Bukë", "Kulaç"], ["Pizza", "Lazanja"],
+      ["Hamburger", "Sanduiç"], ["Qofte", "Suxhuk"], ["Mish viçi", "Mish qengji"], ["Pulë e pjekur", "Gjeldeti"], ["Ton", "Salmon"],
+      ["Supë", "Gjellë"], ["Sallatë", "Turshi"], ["Djathë", "Gjizë"], ["Qumësht", "Kos"], ["Gjalpë", "Margarinë"],
+      ["Mjaltë", "Reçel"], ["Sheqer", "Kripë"], ["Kanellë", "Vanilje"], ["Çokollatë", "Karamele"], ["Akullore", "Puding"],
+      ["Tortë", "Kek"], ["Bakllava", "Kadaif"], ["Trileçe", "Tiramisu"], ["Petulla", "Krep"], ["Kroasant", "Donut"],
+      ["Kafe", "Çaj"], ["Kapuçino", "Makiato"], ["Lëng portokalli", "Limonadë"], ["Verë", "Shampanjë"], ["Birrë", "Raki"],
+      ["Pilaf", "Rizoto"], ["Sushi", "Ramen"], ["Kokoshka", "Patatina"], ["Arrë", "Lajthi"], ["Bajame", "Fëstëk"]
     ]
   },
   {
     theme: "Sporte",
     pairs: [
-      ["Futboll", "Top"], ["Basketboll", "Kosh"], ["Volejboll", "Rrjetë"], ["Tenis", "Raketë"], ["Not", "Pishinë"],
-      ["Boks", "Doreza"], ["Atletikë", "Stadium"], ["Çiklizëm", "Biçikletë"], ["Ski", "Borë"], ["Pingpong", "Tavolinë"],
-      ["Hendboll", "Portë"], ["Golf", "Shkop"], ["Ragbi", "Tackle"], ["Kriket", "Shkop"], ["Karate", "Kimono"],
-      ["Xhudo", "Tatami"], ["Mundje", "Tapet"], ["Formula 1", "Pistë"], ["Motoçiklizëm", "Helmetë"], ["Hokej", "Akull"],
-      ["Patinazh", "Akull"], ["Parkour", "Mur"], ["Shah", "Mbret"], ["Bilardo", "Stekë"], ["Bowling", "Kunj"],
-      ["Surf", "Valë"], ["Kajak", "Lopatë"], ["Kanotazh", "Varkë"], ["Alpinizëm", "Litar"], ["Fitnes", "Palestër"],
-      ["Yoga", "Tapet"], ["Maratonë", "Vrapim"], ["Sprint", "Start"], ["Hedhje shtize", "Shtizë"], ["Hedhje disku", "Disk"],
-      ["Kërcim së gjati", "Rërë"], ["Kërcim së larti", "Shtyllë"], ["Baseball", "Dorezë"], ["Skateboard", "Rampë"], ["Taekwondo", "Rrip"],
-      ["Peshëngritje", "Shtangë"], ["Triatlon", "Biçikletë"], ["Badminton", "Puplë"], ["Skermë", "Shpatë"], ["Polo uji", "Pishinë"],
-      ["Aerobi", "Muzikë"], ["Dart", "Shigjetë"], ["Crossfit", "Kettlebell"], ["Kickbox", "Goditje"], ["Snooker", "Tavolinë"]
+      ["Futboll", "Futsal"], ["Basketboll", "Volejboll"], ["Hendboll", "Polo uji"], ["Tenis", "Badminton"], ["Pingpong", "Skuash"],
+      ["Boks", "Kikboks"], ["Xhudo", "Mundje"], ["Karate", "Taekwondo"], ["Not", "Zhytje"], ["Ski", "Snowboard"],
+      ["Patinazh", "Hokej"], ["Maratonë", "Sprint"], ["Baseball", "Kriket"], ["Ragbi", "Futboll amerikan"], ["Shah", "Damë"],
+      ["Bilardo", "Snooker"], ["Bowling", "Dart"], ["Surf", "Skateboard"], ["Alpinizëm", "Ecje në mal"], ["Fitnes", "Crossfit"],
+      ["Joga", "Pilates"], ["Peshëngritje", "Bodybuilding"], ["Skermë", "Gjuajtje me hark"], ["Formula 1", "MotoGP"], ["Rally", "Drift"],
+      ["Gjimnastikë", "Trampolinë"], ["Kërcim së gjati", "Kërcim së larti"], ["Hedhje shtize", "Hedhje disku"], ["Parashutizëm", "Bungee jumping"], ["Çiklizëm", "Triatlon"],
+      ["Gol", "Penallti"], ["Kartë e verdhë", "Kartë e kuqe"], ["Arbitër", "Kapiten"], ["Stadium", "Palestër"], ["Medalje ari", "Kupë"],
+      ["Olimpiada", "Kampionati Botëror"], ["Portier", "Mbrojtës"], ["Kalërim", "Gara me qen"], ["Golf", "Minigolf"], ["Vozitje", "Lundrim me vela"]
     ]
   },
   {
     theme: "Teknologji",
     pairs: [
-      ["Telefon", "Karikues"], ["Kompjuter", "Tastierë"], ["Laptop", "Bateri"], ["Tablet", "Ekran"], ["Internet", "Router"],
-      ["Wi-Fi", "Fjalëkalim"], ["Aplikacion", "Ikonë"], ["Kamera", "Lente"], ["Printer", "Letër"], ["Server", "Datacenter"],
-      ["Robot", "Sensor"], ["Dron", "Helikë"], ["Konsolë", "Kontroller"], ["Televizor", "Telekomandë"], ["Radio", "Antenë"],
-      ["Bluetooth", "Kufje"], ["USB", "Kabllo"], ["Hard disk", "Memorie"], ["Procesor", "Çip"], ["Monitor", "Piksel"],
-      ["Mouse", "Klik"], ["Tastierë", "Buton"], ["Email", "Inbox"], ["Cloud", "Backup"], ["Kod", "Programues"],
-      ["Algoritëm", "Të dhëna"], ["Inteligjencë artificiale", "Model"], ["Kriptomonedhë", "Blockchain"], ["Uebsajt", "Domain"], ["Browser", "Tab"],
-      ["Antivirus", "Siguri"], ["Fjalëkalim", "Hyrje"], ["Bateri", "Karikim"], ["Smartwatch", "Pulsi"], ["Mikrofon", "Zë"],
-      ["Projektor", "Prezantim"], ["GPS", "Hartë"], ["Satellit", "Orbitë"], ["Modem", "Sinjal"], ["Database", "Tabela"],
-      ["Firewall", "Rrjet"], ["Skener", "Dokument"], ["Kufje", "Muzikë"], ["PlayStation", "Lojë"], ["Xbox", "Kontroller"],
-      ["Nintendo", "Mario"], ["VR", "Syze"], ["AR", "Kamerë"], ["Termostat smart", "Sensor"], ["Ekran me prekje", "Gisht"]
+      ["Telefon", "Tablet"], ["Laptop", "Kompjuter"], ["Tastierë", "Mouse"], ["Monitor", "Televizor"], ["Printer", "Skaner"],
+      ["Kufje", "Altoparlant"], ["Kamera", "Webcam"], ["Karikues", "Power bank"], ["USB", "Hard disk"], ["Wi-Fi", "Bluetooth"],
+      ["Router", "Modem"], ["Email", "SMS"], ["Instagram", "TikTok"], ["Facebook", "Snapchat"], ["YouTube", "Twitch"],
+      ["WhatsApp", "Viber"], ["Android", "iOS"], ["Windows", "macOS"], ["Chrome", "Firefox"], ["Smartwatch", "Byzylyk fitnesi"],
+      ["Dron", "Robot"], ["Asistent zanor", "Chatbot"], ["Procesor", "Kartë grafike"], ["RAM", "SSD"], ["Cloud", "Server"],
+      ["Fjalëkalim", "PIN"], ["Virus", "Hacker"], ["Antivirus", "Firewall"], ["Aplikacion", "Uebsajt"], ["Selfie", "Video"],
+      ["Emoji", "Stiker"], ["Like", "Koment"], ["Podcast", "Audiolibër"], ["GPS", "Google Maps"], ["Telekomandë", "Kontroller"],
+      ["Projektor", "Ekran i madh"], ["Kod QR", "Barkod"], ["Shkarkim", "Ngarkim"], ["Hashtag", "Tag"], ["Kartë SIM", "Kartë memorieje"]
     ]
   },
   {
     theme: "Shkollë",
     pairs: [
-      ["Shkollë", "Mësues"], ["Klasë", "Bankë"], ["Libër", "Faqe"], ["Fletore", "Stilolaps"], ["Laps", "Gomë"],
-      ["Tabela", "Shkumës"], ["Provim", "Notë"], ["Detyrë", "Shtëpi"], ["Drejtori", "Zyrë"], ["Bibliotekë", "Lexim"],
-      ["Matematikë", "Numra"], ["Gjuhë shqipe", "Gramatikë"], ["Histori", "Datë"], ["Gjeografi", "Hartë"], ["Biologji", "Qelizë"],
-      ["Kimi", "Laborator"], ["Fizikë", "Eksperiment"], ["Art", "Ngjyra"], ["Muzikë", "Notë muzikore"], ["Edukatë fizike", "Palestër"],
-      ["Uniformë", "Nxënës"], ["Çantë", "Libra"], ["Orar", "Zile"], ["Pushim", "Oborr"], ["Diplomë", "Ceremoni"],
-      ["Universitet", "Student"], ["Leksion", "Profesor"], ["Seminar", "Diskutim"], ["Laborator", "Mikroskop"], ["Kompasi", "Rreth"],
-      ["Vizore", "Centimetër"], ["Hartim", "Ese"], ["Abetare", "Shkronjë"], ["Regjistër", "Mungesë"], ["Notë", "Vlerësim"],
-      ["Korridor", "Dollap"], ["Kopsht", "Fëmijë"], ["Kryetar klase", "Përgjegjësi"], ["Projekt", "Prezantim"], ["Konkurs", "Çmim"],
-      ["Ekskursion", "Autobus"], ["Kamp shkollor", "Tendë"], ["Maturë", "Provim"], ["Bursë", "Studime"], ["Katedër", "Lëndë"],
-      ["Ditar", "Shënim"], ["Përkthim", "Fjalor"], ["Gjeometri", "Trekëndësh"], ["Algjebër", "Ekuacion"], ["Kimikat", "Reaksion"]
+      ["Laps", "Stilolaps"], ["Gomë", "Mprehëse"], ["Fletore", "Libër"], ["Vizore", "Kompas"], ["Çantë shkolle", "Kuti lapsash"],
+      ["Shkumës", "Marker"], ["Mësues", "Drejtor"], ["Nxënës", "Student"], ["Klasë", "Laborator"], ["Bibliotekë", "Sallë leximi"],
+      ["Oborr", "Palestër shkolle"], ["Provim", "Kuiz"], ["Detyrë shtëpie", "Projekt"], ["Dëftesë", "Diplomë"], ["Matematikë", "Fizikë"],
+      ["Kimi", "Biologji"], ["Histori", "Gjeografi"], ["Gjuhë shqipe", "Letërsi"], ["Anglisht", "Gjermanisht"], ["Vizatim", "Muzikë"],
+      ["Gjeometri", "Algjebër"], ["Trekëndësh", "Katror"], ["Mbledhje", "Zbritje"], ["Shumëzim", "Pjesëtim"], ["Pushim", "Ekskursion"],
+      ["Zile", "Orar"], ["Abetare", "Fjalor"], ["Hartim", "Poezi"], ["Mungesë", "Vonesë"], ["Kopsht", "Shkollë fillore"],
+      ["Gjimnaz", "Universitet"], ["Maturë", "Diplomim"], ["Leksion", "Seminar"], ["Profesor", "Asistent"], ["Mikroskop", "Teleskop"],
+      ["Glob", "Hartë"], ["Bankë shkolle", "Katedër"], ["Uniformë", "Përparëse"], ["Tabelë", "Ekran interaktiv"], ["Ditar", "Regjistër"]
     ]
   },
   {
     theme: "Profesione",
     pairs: [
-      ["Mjek", "Spital"], ["Infermier", "Pacient"], ["Mësues", "Klasë"], ["Polic", "Uniformë"], ["Zjarrfikës", "Kamion"],
-      ["Pilot", "Aeroplan"], ["Kuzhinier", "Recetë"], ["Avokat", "Gjykatë"], ["Gjyqtar", "Çekiç"], ["Inxhinier", "Projekt"],
-      ["Arkitekt", "Plan"], ["Programues", "Kod"], ["Gazetar", "Lajm"], ["Fotograf", "Kamera"], ["Artist", "Pikturë"],
-      ["Muzikant", "Instrument"], ["Aktore", "Skenë"], ["Dentist", "Dhëmb"], ["Veteriner", "Kafshë"], ["Farmacist", "Ilaç"],
-      ["Shofer", "Makine"], ["Taksist", "Klient"], ["Elektricist", "Kabllo"], ["Hidraulik", "Tub"], ["Mekanik", "Motor"],
-      ["Berber", "Gërshërë"], ["Parukier", "Flokë"], ["Rrobaqepës", "Gjilpërë"], ["Bujk", "Arë"], ["Peshkatar", "Rrjetë"],
-      ["Ushtar", "Kazermë"], ["Diplomat", "Ambasadë"], ["Psikolog", "Seancë"], ["Ekonomist", "Buxhet"], ["Kontabilist", "Faturë"],
-      ["Bankier", "Kredi"], ["Menaxher", "Ekip"], ["Dizajner", "Logo"], ["Përkthyes", "Gjuhë"], ["Recepsionist", "Hotel"],
-      ["Kamarier", "Menu"], ["Postier", "Letër"], ["Roje", "Siguri"], ["Bibliotekar", "Libër"], ["Trajner", "Stërvitje"],
-      ["Noter", "Dokument"], ["Arkeolog", "Gërmim"], ["Meteorolog", "Moti"], ["Astronom", "Yll"], ["Koreograf", "Valle"]
+      ["Mjek", "Infermier"], ["Dentist", "Okulist"], ["Farmacist", "Laborant"], ["Edukatore", "Kujdestare fëmijësh"], ["Polic", "Ushtar"],
+      ["Zjarrfikës", "Shpëtimtar"], ["Pilot", "Stjuardesë"], ["Kuzhinier", "Pastiçier"], ["Kamarier", "Banakier"], ["Avokat", "Gjyqtar"],
+      ["Noter", "Prokuror"], ["Inxhinier", "Arkitekt"], ["Programues", "Dizajner"], ["Gazetar", "Prezantues"], ["Fotograf", "Kameraman"],
+      ["Piktor", "Skulptor"], ["Këngëtar", "Muzikant"], ["Aktor", "Regjisor"], ["Bujk", "Blegtor"], ["Peshkatar", "Marinar"],
+      ["Shofer", "Taksist"], ["Elektricist", "Hidraulik"], ["Mekanik", "Saldator"], ["Murator", "Marangoz"], ["Berber", "Parukiere"],
+      ["Rrobaqepëse", "Stiliste"], ["Kontabilist", "Ekonomist"], ["Bankier", "Arkëtar"], ["Menaxher", "Sipërmarrës"], ["Psikolog", "Psikiatër"],
+      ["Përkthyes", "Guidë turistike"], ["Recepsionist", "Sekretare"], ["Postier", "Korrier"], ["Roje sigurie", "Detektiv"], ["Bibliotekar", "Arkivist"],
+      ["Trajner", "Sportist"], ["Arkeolog", "Historian"], ["Astronom", "Astronaut"], ["Meteorolog", "Gjeolog"], ["Kirurg", "Kardiolog"],
+      ["Pastrues", "Kopshtar"], ["Shitës", "Tregtar"], ["Youtuber", "Influencer"], ["Model", "Stilist"], ["Veteriner", "Kujdestar kafshësh"]
     ]
   },
   {
     theme: "Kafshë",
     pairs: [
-      ["Qen", "Kockë"], ["Mace", "Qumësht"], ["Kalë", "Shalë"], ["Lopë", "Qumësht"], ["Dele", "Leshi"],
-      ["Dhi", "Brirë"], ["Pulë", "Vezë"], ["Rosë", "Liqen"], ["Patë", "Pendë"], ["Derr", "Fermë"],
-      ["Luani", "Savane"], ["Tigër", "Vija"], ["Elefant", "Feçkë"], ["Gjirafë", "Qafë"], ["Zebër", "Vija"],
-      ["Majmun", "Banane"], ["Ari", "Mjaltë"], ["Ujk", "Tufë"], ["Dhelpër", "Bishti"], ["Lepur", "Karrotë"],
-      ["Ketër", "Arrë"], ["Iriq", "Gjemba"], ["Dreri", "Brirë"], ["Kangur", "Xhep"], ["Koala", "Eukalipt"],
-      ["Panda", "Bambu"], ["Pinguin", "Akull"], ["Delfin", "Det"], ["Balenë", "Oqean"], ["Peshkaqen", "Dhëmbë"],
-      ["Oktapod", "Tentakula"], ["Breshkë", "Guaskë"], ["Gjarpër", "Helm"], ["Krokodil", "Lumë"], ["Bretkosë", "Kërcim"],
-      ["Shqiponjë", "Krahë"], ["Buf", "Natë"], ["Papagall", "Fjalë"], ["Flamingo", "Rozë"], ["Mjellmë", "Liqen"],
-      ["Bletë", "Mjaltë"], ["Milingonë", "Koloni"], ["Flutur", "Krahë"], ["Merimangë", "Rrjetë"], ["Akrepi", "Thumb"],
-      ["Karkalec", "Det"], ["Gaforre", "Kthetra"], ["Kali i detit", "Det"], ["Lakuriq nate", "Shpellë"], ["Qyqe", "Zog"]
+      ["Qen", "Mace"], ["Ujk", "Dhelpër"], ["Luan", "Tigër"], ["Leopard", "Gepard"], ["Kalë", "Gomar"],
+      ["Lopë", "Ka"], ["Dele", "Dhi"], ["Pulë", "Gjel"], ["Rosë", "Patë"], ["Elefant", "Rinoceront"],
+      ["Gjirafë", "Deve"], ["Zebër", "Antilopë"], ["Majmun", "Gorillë"], ["Ari", "Panda"], ["Ari polar", "Pinguin"],
+      ["Lepur", "Ketër"], ["Iriq", "Urith"], ["Dre", "Kaproll"], ["Kangur", "Koala"], ["Delfin", "Balenë"],
+      ["Peshkaqen", "Barrakudë"], ["Oktapod", "Kallamar"], ["Breshkë", "Kërmill"], ["Gjarpër", "Hardhucë"], ["Krokodil", "Aligator"],
+      ["Bretkosë", "Zhabë"], ["Shqiponjë", "Skifter"], ["Buf", "Lakuriq nate"], ["Papagall", "Kanarinë"], ["Flamingo", "Lejlek"],
+      ["Mjellmë", "Pelikan"], ["Pëllumb", "Harabel"], ["Bletë", "Grerëz"], ["Milingonë", "Termit"], ["Flutur", "Molë"],
+      ["Merimangë", "Akrep"], ["Mushkonjë", "Mizë"], ["Karkalec", "Gjinkallë"], ["Gaforre", "Karavidhe"], ["Kalë deti", "Yll deti"],
+      ["Hamster", "Mi"], ["Kameleon", "Iguanë"], ["Derr", "Derr i egër"], ["Korb", "Sorrë"], ["Hipopotam", "Bizon"]
     ]
   },
   {
     theme: "Qytete",
     pairs: [
-      ["Tiranë", "Sheshi Skënderbej"], ["Durrës", "Port"], ["Shkodër", "Rozafa"], ["Vlorë", "Det"], ["Korçë", "Serenatë"],
-      ["Elbasan", "Kala"], ["Berat", "Dritare"], ["Gjirokastër", "Gur"], ["Sarandë", "Butrint"], ["Kukës", "Liqen"],
-      ["Prishtinë", "Newborn"], ["Prizren", "Lumbardh"], ["Pejë", "Rugovë"], ["Gjakovë", "Çarshi"], ["Ferizaj", "Stacion"],
-      ["Mitrovicë", "Ura"], ["Shkup", "Vardar"], ["Tetovë", "Mali Sharr"], ["Strugë", "Drini"], ["Ohër", "Liqen"],
-      ["Ulqin", "Plazh"], ["Podgoricë", "Moraça"], ["Romë", "Koloseu"], ["Paris", "Eiffel"], ["Londër", "Big Ben"],
-      ["Berlin", "Muri"], ["Madrid", "Prado"], ["Barcelona", "Sagrada Familia"], ["Lisbonë", "Tramvaj"], ["Athinë", "Akropol"],
-      ["Stamboll", "Bosfor"], ["Ankara", "Kryeqytet"], ["Vjenë", "Opera"], ["Pragë", "Ura Karl"], ["Budapest", "Danub"],
-      ["Amsterdam", "Kanale"], ["Bruksel", "BE"], ["Zyrih", "Bankë"], ["Gjenevë", "OKB"], ["Oslo", "Fjord"],
-      ["Stokholm", "Ishuj"], ["Kopenhagë", "Sirena"], ["Helsinki", "Saunë"], ["Dublin", "Pub"], ["Reykjavik", "Vullkan"],
-      ["New York", "Manhattan"], ["Los Angeles", "Hollywood"], ["Tokio", "Shibuya"], ["Pekin", "Muri i Madh"], ["Dubai", "Burj Khalifa"]
+      ["Tiranë", "Prishtinë"], ["Durrës", "Vlorë"], ["Shkodër", "Korçë"], ["Berat", "Gjirokastër"], ["Sarandë", "Ksamil"],
+      ["Elbasan", "Fier"], ["Kukës", "Peshkopi"], ["Pogradec", "Ohër"], ["Prizren", "Pejë"], ["Gjakovë", "Mitrovicë"],
+      ["Ferizaj", "Gjilan"], ["Shkup", "Tetovë"], ["Strugë", "Dibër"], ["Ulqin", "Budva"], ["Podgoricë", "Kotorr"],
+      ["Romë", "Milano"], ["Paris", "Londër"], ["Berlin", "Mynih"], ["Madrid", "Barcelonë"], ["Lisbonë", "Sevilje"],
+      ["Athinë", "Selanik"], ["Stamboll", "Ankara"], ["Vjenë", "Budapest"], ["Pragë", "Varshavë"], ["Amsterdam", "Bruksel"],
+      ["Zyrih", "Gjenevë"], ["Oslo", "Stokholm"], ["Kopenhagë", "Helsinki"], ["Dublin", "Edinburg"], ["New York", "Los Angeles"],
+      ["Miami", "Las Vegas"], ["Tokio", "Seul"], ["Pekin", "Shangai"], ["Dubai", "Doha"], ["Venecia", "Firence"],
+      ["Palermo", "Bari"], ["Kajro", "Marrakesh"], ["Sidnei", "Melburn"], ["Rio de Zhaneiro", "Buenos Aires"], ["Toronto", "Montreal"]
     ]
   },
   {
     theme: "Filma",
     pairs: [
-      ["Titanic", "Anije"], ["Avatar", "Pandora"], ["Matrix", "Kod"], ["Gladiator", "Arenë"], ["Inception", "Ëndërr"],
-      ["Interstellar", "Hapësirë"], ["Joker", "Klloun"], ["Batman", "Gotham"], ["Superman", "Krypton"], ["Spider-Man", "Merimangë"],
-      ["Iron Man", "Armaturë"], ["Avengers", "Hero"], ["Star Wars", "Jedi"], ["Jurassic Park", "Dinosaur"], ["Harry Potter", "Shkop magjik"],
-      ["Lord of the Rings", "Unazë"], ["Hobbit", "Shire"], ["The Godfather", "Mafia"], ["Rocky", "Boks"], ["Rambo", "Ushtar"],
-      ["Terminator", "Robot"], ["Alien", "Anije kozmike"], ["Predator", "Gjuetar"], ["Frozen", "Akull"], ["Moana", "Oqean"],
-      ["Shrek", "Kënetë"], ["Toy Story", "Lodër"], ["Finding Nemo", "Peshk"], ["Cars", "Makina"], ["Coco", "Kitarë"],
-      ["Up", "Balona"], ["Inside Out", "Emocion"], ["Lion King", "Savane"], ["Aladdin", "Llambë"], ["Mulan", "Shpatë"],
-      ["Pirates of the Caribbean", "Pirat"], ["Mission Impossible", "Agjent"], ["James Bond", "Spiun"], ["Fast and Furious", "Garë"], ["Home Alone", "Shtëpi"],
-      ["The Mask", "Maskë"], ["Dune", "Shkretëtirë"], ["Oppenheimer", "Bombë"], ["Barbie", "Kukull"], ["Top Gun", "Avion"],
-      ["King Kong", "Gorillë"], ["Godzilla", "Përbindësh"], ["Minions", "Banane"], ["Mad Max", "Shkretëtirë"], ["Black Panther", "Wakanda"]
+      ["Titanic", "Avatar"], ["Batman", "Superman"], ["Spider-Man", "Iron Man"], ["Avengers", "Justice League"], ["Star Wars", "Star Trek"],
+      ["Harry Potter", "Lord of the Rings"], ["Hobbit", "Narnia"], ["The Godfather", "Scarface"], ["Rocky", "Rambo"], ["Terminator", "RoboCop"],
+      ["Alien", "Predator"], ["Jurassic Park", "King Kong"], ["Godzilla", "Pacific Rim"], ["Frozen", "Moana"], ["Shrek", "Madagaskar"],
+      ["Toy Story", "Cars"], ["Coco", "Encanto"], ["Up", "Inside Out"], ["Lion King", "Jungle Book"], ["Aladdin", "Mulan"],
+      ["Pirates of the Caribbean", "Indiana Jones"], ["Mission Impossible", "James Bond"], ["Fast and Furious", "Transporter"], ["Home Alone", "Jumanji"], ["The Mask", "Ace Ventura"],
+      ["Dune", "Interstellar"], ["Matrix", "Inception"], ["Gladiator", "Troja"], ["Oppenheimer", "Barbie"], ["Top Gun", "Pearl Harbor"],
+      ["Minions", "Smurfat"], ["Joker", "Venom"], ["Black Panther", "Thor"], ["Kung Fu Panda", "Ice Age"], ["Ghostbusters", "Men in Black"],
+      ["Bambi", "Dumbo"], ["Saw", "Scream"], ["The Conjuring", "Annabelle"], ["Twilight", "The Hunger Games"], ["Forrest Gump", "Cast Away"]
     ]
   },
   {
     theme: "Lojëra",
     pairs: [
-      ["Minecraft", "Bllok"], ["Fortnite", "Battle royale"], ["FIFA", "Futboll"], ["PES", "Top"], ["GTA", "Qytet"],
-      ["Need for Speed", "Garë"], ["Call of Duty", "Ushtar"], ["Counter-Strike", "Bombë"], ["Valorant", "Agjent"], ["League of Legends", "Kampion"],
-      ["Dota", "Hero"], ["Among Us", "Imposter"], ["Roblox", "Avatar"], ["Clash Royale", "Kartë"], ["Clash of Clans", "Fshat"],
-      ["Candy Crush", "Karamele"], ["Tetris", "Bllok"], ["Pac-Man", "Labirint"], ["Mario", "Kërpudhë"], ["Zelda", "Shpatë"],
-      ["Pokemon", "Pikachu"], ["Sonic", "Unazë"], ["Mortal Kombat", "Fatality"], ["Tekken", "Luftëtar"], ["Street Fighter", "Hadouken"],
-      ["Chess", "Mbret"], ["Monopoly", "Para"], ["Uno", "Kartë"], ["Domino", "Gur"], ["Poker", "As"],
-      ["Blackjack", "21"], ["Jenga", "Kullë"], ["Scrabble", "Fjalë"], ["Risk", "Hartë"], ["Catan", "Burime"],
-      ["Sudoku", "Numra"], ["Fjalëkryq", "Gjëegjëzë"], ["PUBG", "Helmetë"], ["Apex Legends", "Skuadër"], ["Overwatch", "Hero"],
-      ["Rocket League", "Makina"], ["Fall Guys", "Pengesa"], ["The Sims", "Shtëpi"], ["SimCity", "Qytet"], ["Civilization", "Perandori"],
-      ["Skyrim", "Dragua"], ["Elden Ring", "Unazë"], ["Hades", "Mitologji"], ["Hearthstone", "Kartë"], ["World of Warcraft", "Azeroth"]
+      ["Minecraft", "Roblox"], ["Fortnite", "PUBG"], ["FIFA", "PES"], ["GTA", "Red Dead Redemption"], ["Need for Speed", "Forza"],
+      ["Call of Duty", "Battlefield"], ["Counter-Strike", "Valorant"], ["League of Legends", "Dota"], ["Among Us", "Fall Guys"], ["Clash Royale", "Clash of Clans"],
+      ["Candy Crush", "Subway Surfers"], ["Tetris", "Pac-Man"], ["Mario", "Sonic"], ["Zelda", "Skyrim"], ["Pokemon", "Digimon"],
+      ["Mortal Kombat", "Tekken"], ["Street Fighter", "Smash Bros"], ["Apex Legends", "Overwatch"], ["Rocket League", "Mario Kart"], ["The Sims", "SimCity"],
+      ["Civilization", "Age of Empires"], ["Elden Ring", "Dark Souls"], ["World of Warcraft", "Diablo"], ["Angry Birds", "Flappy Bird"], ["Assassin's Creed", "Prince of Persia"],
+      ["Cyberpunk", "God of War"], ["Resident Evil", "Silent Hill"], ["Halo", "Doom"], ["Brawl Stars", "Free Fire"], ["Stardew Valley", "Animal Crossing"],
+      ["Monopoly", "Catan"], ["Domino", "Tavëll"], ["Poker", "Blackjack"], ["Uno", "Xhol"], ["Scrabble", "Fjalëkryq"],
+      ["Sudoku", "Kubi i Rubikut"], ["Jenga", "Puzzle"], ["Kukafshehti", "Symbyllazi"], ["Futboll tavoline", "Air hockey"], ["Zare", "Ruletë"]
     ]
   },
   {
     theme: "Natyrë",
     pairs: [
-      ["Mal", "Majë"], ["Det", "Valë"], ["Liqen", "Ujë"], ["Lumë", "Urë"], ["Pyll", "Pemë"],
-      ["Fushë", "Bar"], ["Shkretëtirë", "Rërë"], ["Plazh", "Çadër"], ["Ishull", "Breg"], ["Vullkan", "Lavë"],
-      ["Tërmet", "Dridhje"], ["Stuhi", "Erë"], ["Shi", "Çadër"], ["Borë", "Dimër"], ["Breshër", "Akull"],
-      ["Diell", "Dritë"], ["Hënë", "Natë"], ["Yll", "Qiell"], ["Re", "Hije"], ["Mjegull", "Pamje"],
-      ["Era", "Flamur"], ["Rrufe", "Bubullimë"], ["Oqean", "Thellësi"], ["Grykë", "Kanion"], ["Shpellë", "Errësirë"],
-      ["Ujëvarë", "Shkëmb"], ["Burim", "Ujë"], ["Kopsht", "Lule"], ["Livadh", "Bletë"], ["Pemë", "Gjethe"],
-      ["Lule", "Aromë"], ["Trëndafil", "Gjemba"], ["Tulipan", "Pranverë"], ["Kaktus", "Gjemba"], ["Bambu", "Panda"],
-      ["Dushk", "Lis"], ["Pishë", "Gjelbërim"], ["Gjethe", "Vjeshtë"], ["Rrënjë", "Tokë"], ["Farë", "Bimë"],
-      ["Kërpudhë", "Pyll"], ["Myshk", "Lagështi"], ["Akullnajë", "Borë"], ["Korale", "Det"], ["Laguna", "Ujë"],
-      ["Delta", "Lumë"], ["Gjiri", "Det"], ["Kodër", "Shpat"], ["Luginë", "Mal"], ["Horizont", "Perëndim"]
+      ["Mal", "Kodër"], ["Det", "Oqean"], ["Liqen", "Pellg"], ["Lumë", "Përrua"], ["Pyll", "Xhungël"],
+      ["Fushë", "Livadh"], ["Shkretëtirë", "Savanë"], ["Plazh", "Breg"], ["Ishull", "Gadishull"], ["Vullkan", "Gejzer"],
+      ["Tërmet", "Cunami"], ["Stuhi", "Uragan"], ["Shi", "Borë"], ["Breshër", "Ngricë"], ["Diell", "Hënë"],
+      ["Yll", "Planet"], ["Re", "Mjegull"], ["Rrufe", "Ylber"], ["Shpellë", "Kanion"], ["Ujëvarë", "Burim"],
+      ["Trëndafil", "Tulipan"], ["Margaritë", "Lulekuqe"], ["Kaktus", "Aloe vera"], ["Pishë", "Bredh"], ["Lis", "Ah"],
+      ["Plep", "Shelg"], ["Gjethe", "Degë"], ["Rrënjë", "Trung"], ["Farë", "Syth"], ["Kërpudhë", "Myshk"],
+      ["Akullnajë", "Ajsberg"], ["Koral", "Alga"], ["Agim", "Perëndim dielli"], ["Pranverë", "Vjeshtë"], ["Vapë", "Acar"],
+      ["Rërë", "Baltë"], ["Luginë", "Grykë"], ["Lule dielli", "Lavandë"], ["Ullishte", "Vreshtë"], ["Kënetë", "Lagunë"]
     ]
   },
   {
     theme: "Automjete",
     pairs: [
-      ["Makinë", "Benzinë"], ["Autobus", "Stacion"], ["Kamion", "Ngarkesë"], ["Motor", "Helmetë"], ["Biçikletë", "Pedal"],
-      ["Skuter", "Bateri"], ["Tren", "Shina"], ["Tramvaj", "Qytet"], ["Metro", "Tunel"], ["Aeroplan", "Aeroport"],
-      ["Helikopter", "Helikë"], ["Anije", "Port"], ["Varkë", "Lopatë"], ["Jaht", "Marinë"], ["Taksi", "Klient"],
-      ["Ambulancë", "Sirena"], ["Zjarrfikëse", "Shkallë"], ["Polici", "Patrullë"], ["Traktor", "Arë"], ["Eskavator", "Kovë"],
-      ["Buldozer", "Kantier"], ["Vinç", "Lartësi"], ["Karrocë", "Rrota"], ["Karrocë fëmijësh", "Bebe"], ["Furgon", "Dërgesë"],
-      ["Limuzinë", "Shofer"], ["Kabriolet", "Çati"], ["Fuoristradë", "Baltë"], ["Karting", "Pistë"], ["Formula", "Garë"],
-      ["Raketë", "Hapësirë"], ["Satellit", "Orbitë"], ["Nëndetëse", "Thellësi"], ["Kanoe", "Lumë"], ["Jet ski", "Valë"],
-      ["Skateboard", "Rrota"], ["Patina", "Akull"], ["Teleferik", "Mal"], ["Ashensor", "Kat"], ["Monopatinë", "Trotoar"],
-      ["Autokaravan", "Kamping"], ["Karrotrec", "Makina"], ["Tanker", "Naftë"], ["Kontenier", "Mall"], ["Lokomotivë", "Vagon"],
-      ["Minibus", "Pasagjerë"], ["Motokros", "Baltë"], ["Quad", "Terren"], ["Segway", "Balancë"], ["Deltaplan", "Erë"]
+      ["Makinë", "Xhip"], ["Autobus", "Minibus"], ["Kamion", "Furgon"], ["Motor", "Skuter"], ["Biçikletë", "Monopatinë"],
+      ["Tren", "Metro"], ["Tramvaj", "Trolejbus"], ["Aeroplan", "Helikopter"], ["Anije", "Traget"], ["Varkë", "Gomone"],
+      ["Jaht", "Barkë me vela"], ["Taksi", "Uber"], ["Ambulancë", "Makinë policie"], ["Kamion zjarrfikës", "Kamion plehrash"], ["Traktor", "Kombajnë"],
+      ["Eskavator", "Buldozer"], ["Limuzinë", "Kabriolet"], ["Karting", "Bolid"], ["Raketë", "Anije kozmike"], ["Nëndetëse", "Anije luftarake"],
+      ["Kanoe", "Kajak"], ["Jet ski", "Skaf"], ["Patina me rrota", "Hoverboard"], ["Teleferik", "Ashensor"], ["Autokaravan", "Rimorkio"],
+      ["Lokomotivë", "Vagon"], ["Quad", "Motokros"], ["Balonë ajri", "Deltaplan"], ["Parashutë", "Paraglajder"], ["Karrocë me kuaj", "Qerre"],
+      ["Karrocë fëmijësh", "Karrige me rrota"], ["Makinë elektrike", "Makinë hibride"], ["Kamionçinë", "Pikap"], ["Avion luftarak", "Avion mallrash"], ["Autostradë", "Tunel"]
     ]
-  }
-];
-
-wordBank.push(
+  },
   {
     theme: "Vende dhe Shtete",
     pairs: [
-      ["Shqipëri", "Tiranë"], ["Kosovë", "Prishtinë"], ["Itali", "Romë"], ["Francë", "Paris"], ["Gjermani", "Berlin"],
-      ["Spanjë", "Madrid"], ["Greqi", "Athinë"], ["Turqi", "Stamboll"], ["Angli", "Londër"], ["SHBA", "New York"],
-      ["Japoni", "Tokio"], ["Kinë", "Pekin"], ["Brazil", "Amazonë"], ["Egjipt", "Piramida"], ["Zvicër", "Alpe"]
+      ["Shqipëri", "Kosovë"], ["Maqedonia e Veriut", "Mali i Zi"], ["Itali", "Spanjë"], ["Francë", "Belgjikë"], ["Gjermani", "Austri"],
+      ["Greqi", "Qipro"], ["Angli", "Irlandë"], ["SHBA", "Kanada"], ["Brazil", "Argjentinë"], ["Japoni", "Kore e Jugut"],
+      ["Kinë", "Indi"], ["Australi", "Zelandë e Re"], ["Zvicër", "Norvegji"], ["Suedi", "Finlandë"], ["Danimarkë", "Holandë"],
+      ["Poloni", "Çeki"], ["Kroaci", "Slloveni"], ["Bullgari", "Rumani"], ["Hungari", "Sllovaki"], ["Egjipt", "Marok"],
+      ["Arabi Saudite", "Emiratet e Bashkuara Arabe"], ["Tajlandë", "Vietnam"], ["Indonezi", "Filipine"], ["Afrika e Jugut", "Kenia"], ["Kubë", "Xhamajka"],
+      ["Kili", "Peru"], ["Meksikë", "Kolumbi"], ["Turqi", "Azerbajxhan"], ["Portugali", "Maltë"], ["Islandë", "Luksemburg"]
     ]
   },
   {
     theme: "Klube Futbolli",
     pairs: [
-      ["Real Madrid", "Bernabeu"], ["Barcelona", "Camp Nou"], ["Manchester United", "Old Trafford"], ["Liverpool", "Anfield"], ["Arsenal", "Topçinj"],
-      ["Chelsea", "Stamford Bridge"], ["Juventus", "Torino"], ["Milan", "San Siro"], ["Inter", "Nerazzurri"], ["Bayern Munich", "Allianz Arena"],
-      ["PSG", "Paris"], ["Borussia Dortmund", "Muri i Verdhë"], ["Ajax", "Amsterdam"], ["Benfica", "Lisbonë"], ["Partizani", "Tiranë"]
+      ["Real Madrid", "Barcelona"], ["Atletico Madrid", "Sevilla"], ["Manchester United", "Manchester City"], ["Liverpool", "Everton"], ["Arsenal", "Tottenham"],
+      ["Chelsea", "Newcastle"], ["Juventus", "Torino"], ["Milan", "Inter"], ["Roma", "Lazio"], ["Napoli", "Fiorentina"],
+      ["Bayern Munich", "Borussia Dortmund"], ["PSG", "Marseille"], ["Ajax", "PSV"], ["Benfica", "Porto"], ["Galatasaray", "Fenerbahçe"],
+      ["Celtic", "Rangers"], ["Partizani", "Dinamo"], ["Tirana", "Vllaznia"], ["Teuta", "Kukësi"], ["Prishtina", "Drita"],
+      ["Ballkani", "Feronikeli"], ["Shkëndija", "Shkupi"], ["Lyon", "Monaco"], ["Boca Juniors", "River Plate"], ["Inter Miami", "LA Galaxy"],
+      ["Al Nassr", "Al Hilal"]
     ]
   },
   {
     theme: "Seriale",
     pairs: [
-      ["Friends", "Kafe"], ["Breaking Bad", "Laborator"], ["Game of Thrones", "Fron"], ["Stranger Things", "Upside Down"], ["The Office", "Zyrë"],
-      ["La Casa de Papel", "Maskë"], ["The Crown", "Mbretëri"], ["Sherlock", "Detektiv"], ["Dark", "Kohë"], ["Peaky Blinders", "Kapelë"],
-      ["Wednesday", "Akademi"], ["Squid Game", "Lojë"], ["Narcos", "Kartel"], ["The Last of Us", "Infeksion"], ["Prison Break", "Burg"]
+      ["Friends", "How I Met Your Mother"], ["Breaking Bad", "Better Call Saul"], ["Game of Thrones", "House of the Dragon"], ["Stranger Things", "Wednesday"], ["The Office", "Brooklyn Nine-Nine"],
+      ["La Casa de Papel", "Prison Break"], ["The Crown", "Bridgerton"], ["Sherlock", "Lupin"], ["Dark", "Black Mirror"], ["Peaky Blinders", "Narcos"],
+      ["Squid Game", "Alice in Borderland"], ["The Last of Us", "The Walking Dead"], ["The Simpsons", "Family Guy"], ["SpongeBob", "Tom & Jerry"], ["Vikings", "The Last Kingdom"],
+      ["The Boys", "Invincible"], ["Dr. House", "Grey's Anatomy"], ["Big Bang Theory", "Young Sheldon"], ["Lost", "Manifest"], ["You", "Mindhunter"],
+      ["Ertugrul", "Osmani"], ["Rick and Morty", "South Park"], ["Suits", "The Good Wife"], ["The Witcher", "Rings of Power"]
     ]
   },
   {
     theme: "Personazhe të njohur",
     pairs: [
-      ["Skënderbeu", "Përkrenare"], ["Nënë Tereza", "Bamirësi"], ["Albert Einstein", "Relativitet"], ["Elon Musk", "Raketë"], ["Cristiano Ronaldo", "Gol"],
-      ["Lionel Messi", "Top i artë"], ["Dua Lipa", "Këngë"], ["Rita Ora", "Skenë"], ["Mr Bean", "Kostum"], ["Harry Potter", "Shkop"],
-      ["Batman", "Gotham"], ["Sherlock Holmes", "Detektiv"], ["Mario", "Kërpudhë"], ["Pikachu", "Pokemon"], ["Homer Simpson", "Donut"]
+      ["Skënderbeu", "Isa Boletini"], ["Ismail Qemali", "Naim Frashëri"], ["Nënë Tereza", "Gandi"], ["Albert Einstein", "Isaac Newton"], ["Elon Musk", "Mark Zuckerberg"],
+      ["Bill Gates", "Steve Jobs"], ["Cristiano Ronaldo", "Lionel Messi"], ["Neymar", "Mbappé"], ["Dua Lipa", "Rita Ora"], ["Bebe Rexha", "Ava Max"],
+      ["Era Istrefi", "Elvana Gjata"], ["Granit Xhaka", "Xherdan Shaqiri"], ["Michael Jordan", "LeBron James"], ["Taylor Swift", "Beyoncé"], ["Michael Jackson", "Elvis Presley"],
+      ["Mr Bean", "Charlie Chaplin"], ["Dumbledore", "Gandalf"], ["Sherlock Holmes", "Hercule Poirot"], ["Pikachu", "Hello Kitty"], ["Mickey Mouse", "Donald Duck"],
+      ["Homer Simpson", "Peter Griffin"], ["Napoleoni", "Jul Cezari"], ["Leonardo da Vinci", "Mikelanxhelo"], ["Ismail Kadare", "Gjergj Fishta"], ["Usain Bolt", "Muhammad Ali"],
+      ["Kleopatra", "Nefertiti"]
     ]
   },
   {
     theme: "Marka",
     pairs: [
-      ["Apple", "iPhone"], ["Samsung", "Galaxy"], ["Nike", "Atlete"], ["Adidas", "Tre vija"], ["Coca-Cola", "Pije"],
-      ["Pepsi", "Kanaçe"], ["Google", "Kërkim"], ["Microsoft", "Windows"], ["Tesla", "Makina elektrike"], ["Netflix", "Serial"],
-      ["Spotify", "Muzikë"], ["Amazon", "Pako"], ["McDonald's", "Burger"], ["Lego", "Blloqe"], ["Toyota", "Makina"]
+      ["Apple", "Samsung"], ["Nike", "Adidas"], ["Puma", "Reebok"], ["Coca-Cola", "Pepsi"], ["Fanta", "Sprite"],
+      ["Google", "Yahoo"], ["Mercedes", "BMW"], ["Audi", "Volkswagen"], ["Toyota", "Honda"], ["Ferrari", "Lamborghini"],
+      ["Netflix", "Disney+"], ["Spotify", "Apple Music"], ["Amazon", "eBay"], ["McDonald's", "Burger King"], ["KFC", "Subway"],
+      ["Lego", "Playmobil"], ["Zara", "H&M"], ["Gucci", "Prada"], ["Rolex", "Casio"], ["IKEA", "Jysk"],
+      ["Nutella", "Milka"], ["Red Bull", "Monster"], ["Lacoste", "Tommy Hilfiger"], ["Visa", "Mastercard"], ["Huawei", "Xiaomi"],
+      ["Sony", "LG"], ["Nescafé", "Lavazza"], ["Tesla", "Porsche"], ["Starbucks", "Costa Coffee"], ["Microsoft", "Intel"]
     ]
   },
   {
     theme: "Muzikë",
     pairs: [
-      ["Kitarë", "Tela"], ["Piano", "Tastiera"], ["Daulle", "Ritëm"], ["Violinë", "Hark"], ["Këngë", "Melodi"],
-      ["Album", "Kopertinë"], ["Koncert", "Skenë"], ["DJ", "Mikser"], ["Mikrofon", "Zë"], ["Radio", "Stacion"],
-      ["Hip hop", "Rimë"], ["Rock", "Kitarë elektrike"], ["Pop", "Refren"], ["Jazz", "Saksofon"], ["Opera", "Tenor"]
+      ["Kitarë", "Bas"], ["Piano", "Organo"], ["Daulle", "Def"], ["Violinë", "Violonçel"], ["Klarinetë", "Oboe"],
+      ["Trumbetë", "Saksofon"], ["Fyell", "Kavall"], ["Këngë", "Himn"], ["Koncert", "Festival"], ["DJ", "Producent"],
+      ["Mikrofon", "Kufje studioje"], ["Hip hop", "Rap"], ["Rock", "Metal"], ["Pop", "R&B"], ["Jazz", "Blues"],
+      ["Opera", "Balet"], ["Valle", "Tango"], ["Salsa", "Bachata"], ["Tenor", "Soprano"], ["Orkestër", "Kor"],
+      ["Refren", "Strofë"], ["Karaoke", "Talent show"], ["Album", "Këngë single"], ["Videoklip", "Koncert live"], ["Akordeon", "Harmonikë goje"]
+    ]
+  },
+  {
+    theme: "Shtëpi",
+    pairs: [
+      ["Divan", "Kolltuk"], ["Krevat", "Djep"], ["Tavolinë", "Komodinë"], ["Frigorifer", "Ngrirës"], ["Furrë", "Mikrovalë"],
+      ["Lavatriçe", "Pjatalarëse"], ["Fshesë", "Fshesë me korrent"], ["Pjatë", "Tas"], ["Lugë", "Pirun"], ["Thikë", "Gërshërë"],
+      ["Gotë", "Filxhan"], ["Tenxhere", "Tigan"], ["Jastëk", "Batanije"], ["Perde", "Qilim"], ["Vaskë", "Dush"],
+      ["Furçë dhëmbësh", "Krehër"], ["Sapun", "Shampo"], ["Peshqir", "Pecetë"], ["Llambë", "Abazhur"], ["Ballkon", "Tarracë"],
+      ["Ashensor pallati", "Shkallë"], ["Dollap", "Raft"], ["Kuzhinë", "Dhomë ndenje"], ["Papuçe", "Çorape"], ["Hekur rrobash", "Tharëse flokësh"],
+      ["Çelës", "Dry"], ["Zile dere", "Interfon"], ["Kosh plehrash", "Kovë"], ["Kondicioner", "Ventilator"], ["Kalorifer", "Oxhak"]
+    ]
+  },
+  {
+    theme: "Veshje",
+    pairs: [
+      ["Xhaketë", "Pallto"], ["Fustan", "Fund"], ["Këmishë", "Bluzë"], ["Xhinse", "Pantallona të shkurtra"], ["Atlete", "Çizme"],
+      ["Sandale", "Shapka"], ["Kapele", "Kasketë"], ["Shall", "Dorashka"], ["Kravatë", "Papion"], ["Kostum", "Smoking"],
+      ["Pizhame", "Tuta"], ["Bluzë me kapuç", "Pulovër"], ["Rrip", "Tiranta"], ["Geta", "Çorape të gjata"], ["Rroba banje", "Bikini"],
+      ["Unazë", "Byzylyk"], ["Gjerdan", "Vathë"], ["Fustan nusërie", "Fustan mbrëmjeje"], ["Çantë dore", "Çantë shpine"], ["Syze dielli", "Syze optike"],
+      ["Jelek", "Xhaketë lëkure"], ["Këpucë me taka", "Balerina"]
+    ]
+  },
+  {
+    theme: "Shqipëri & Kosovë",
+    pairs: [
+      ["Flija", "Byrek"], ["Tavë kosi", "Fërgesë"], ["Çifteli", "Sharki"], ["Lahutë", "Gërnetë"], ["Xhubletë", "Plis"],
+      ["28 Nëntori", "17 Shkurti"], ["Lek", "Euro"], ["Kalaja e Krujës", "Kalaja e Rozafës"], ["Butrint", "Apolonia"], ["Theth", "Valbonë"],
+      ["Rugova", "Brezovica"], ["Syri i Kaltër", "Lumi i Shalës"], ["Liqeni i Ohrit", "Liqeni i Prespës"], ["Mali i Dajtit", "Mali i Tomorrit"], ["Drini", "Vjosa"],
+      ["Ballokume", "Revani"], ["Japrak", "Speca të mbushur"], ["Pispili", "Trahana"], ["Kafe turke", "Kafe ekspres"], ["Valle e Rugovës", "Valle e Tropojës"],
+      ["Iso-polifoni", "Këngë kreshnike"], ["Dita e Verës", "Novruzi"], ["Shqiponja", "Flamuri"], ["Çarshia e Gjakovës", "Pazari i Korçës"], ["Nata e kanës", "Fejesa"]
     ]
   },
   {
     theme: "Të tjera",
     pairs: [
-      ["Ora", "Akrep"], ["Çelës", "Derë"], ["Valixhe", "Udhëtim"], ["Qiri", "Flakë"], ["Pasqyrë", "Reflektim"],
-      ["Karrige", "Tavolinë"], ["Dritare", "Perde"], ["Telefonatë", "Zile"], ["Festë", "Tortë"], ["Dhuratë", "Letër"],
-      ["Fotografi", "Kujtim"], ["Hartë", "Rrugë"], ["Portofol", "Para"], ["Ombrellë", "Shi"], ["Kalendar", "Datë"]
+      ["Festë", "Dasmë"], ["Ditëlindje", "Përvjetor"], ["Kinema", "Teatër"], ["Muze", "Galeri arti"], ["Park", "Kopsht zoologjik"],
+      ["Spital", "Farmaci"], ["Bankë", "Postë"], ["Aeroport", "Stacion treni"], ["Hotel", "Kamping"], ["Restorant", "Kafene"],
+      ["Supermarket", "Pazar"], ["Kështjellë", "Pallat mbretëror"], ["Burg", "Gjykatë"], ["Ëndërr", "Makth"], ["Gënjeshtër", "Sekret"],
+      ["Mëngjes", "Darkë"], ["E hënë", "E premte"], ["Letër", "Kartolinë"], ["Gazetë", "Revistë"], ["Para", "Kartë krediti"],
+      ["Qiri", "Fener"], ["Pasqyrë", "Fotografi"], ["Busull", "Dylbi"], ["Ombrellë", "Mushama"], ["Karrige", "Stol"],
+      ["Orë", "Kalendar"], ["Valixhe", "Çadër kampingu"], ["Dhuratë", "Surprizë"], ["Pikturë", "Poster"], ["Lodër", "Kukull"]
     ]
   }
-);
+];

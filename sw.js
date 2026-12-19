@@ -1,5 +1,5 @@
 /* Service worker: e bën lojën të punojë edhe pa internet. */
-const CACHE = "imposteri-shqip-v2";
+const CACHE = "imposteri-shqip-v3";
 const ASSETS = ["./", "index.html", "styles.css", "script.js", "words.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

@@ -164,6 +164,22 @@
                 <input type="checkbox" id="lastChanceToggle" />
                 <span class="switch"></span>
               </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Numër i fshehtë imposterësh</strong>
+                  <small>Loja zgjedh rastësisht 1 deri në numrin e zgjedhur. Askush nuk e di sa janë.</small>
+                </span>
+                <input type="checkbox" id="hiddenCountToggle" />
+                <span class="switch"></span>
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Ndihmë për imposterin</strong>
+                  <small>Në mënyrën “Pa fjalë”, imposteri merr një fjalë të ngjashme si ndihmë.</small>
+                </span>
+                <input type="checkbox" id="imposterHintToggle" />
+                <span class="switch"></span>
+              </label>
             </div>
           </div>
         </div>
@@ -251,6 +267,10 @@
               <div class="timer" id="timerDisplay" role="timer" aria-live="off">00:30</div>
             </div>
             <p class="timer-status" id="timerStatus" aria-live="polite">Secili thotë një fjalë që lidhet me fjalën e tij.</p>
+            <div class="prompt-card hidden" id="promptCard" aria-live="polite">
+              <span>💡</span>
+              <p id="promptText"></p>
+            </div>
             <div class="button-row">
               <button class="secondary-action" id="pauseTimer" type="button">Pauzë</button>
               <button class="secondary-action" id="addTime" type="button">+30s</button>
@@ -262,6 +282,10 @@
             <p class="eyebrow">Rendi i folësve</p>
             <p class="hint first-speaker" id="firstSpeaker">-</p>
             <ol class="speaker-list" id="speakerList"></ol>
+            <div class="helper-actions">
+              <button class="secondary-action" id="promptButton" type="button">💡 Ide për pyetje</button>
+              <button class="secondary-action" id="peekButton" type="button">🔁 Harrova fjalën</button>
+            </div>
           </aside>
         </div>
       </section>
@@ -318,12 +342,38 @@
 
         <div class="points-list hidden" id="pointsList"></div>
 
+        <details class="summary hidden" id="summaryBox">
+          <summary>Shiko të gjithë lojtarët</summary>
+          <div class="summary-list" id="summaryList"></div>
+        </details>
+
         <div class="button-row" id="resultActions">
           <button class="secondary-action" id="closeResult" type="button">Cilësimet</button>
+          <button class="secondary-action" id="shareResult" type="button">📤 Ndaj</button>
           <button class="main-action" id="playAgain" type="button">Raund i ri</button>
         </div>
         <div class="button-row hidden" id="continueActions">
           <button class="main-action" id="continueRound" type="button">Vazhdo diskutimin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEEK MODAL -->
+    <div class="modal-backdrop hidden" id="peekModal" role="dialog" aria-modal="true" aria-labelledby="peekTitle">
+      <div class="modal">
+        <p class="eyebrow">Shiko përsëri</p>
+        <h2 id="peekTitle">Kush e harroi fjalën?</h2>
+        <div class="peek-step" id="peekPick">
+          <p class="result-sub">Zgjidh emrin tënd. Të tjerët të mos shikojnë!</p>
+          <div class="vote-grid compact" id="peekGrid"></div>
+        </div>
+        <div class="peek-step hidden" id="peekShow">
+          <p class="result-sub" id="peekFor">-</p>
+          <div class="peek-word" id="peekWord">-</div>
+          <p class="hint" id="peekSub"></p>
+        </div>
+        <div class="button-row">
+          <button class="main-action" data-close type="button" id="peekClose">Mbyll</button>
         </div>
       </div>
     </div>
@@ -351,6 +401,7 @@
           <li><strong>Diskutimi.</strong> Me radhë, secili thotë një fjalë ose fjali të shkurtër që lidhet me fjalën e tij – mjaftueshëm për të treguar se e di, por jo aq sa ta zbulojë.</li>
           <li><strong>Votimi.</strong> Në fund votoni kë dyshoni. Lojtari me më shumë vota eliminohet dhe roli i tij zbulohet.</li>
           <li><strong>Fitorja.</strong> Civilët fitojnë kur eliminohen të gjithë imposterët. Imposterët fitojnë kur janë po aq sa civilët e mbetur.</li>
+          <li><strong>Numri i fshehtë.</strong> Nëse aktivizohet, askush nuk e di sa imposterë ka – mund të jetë vetëm një, mund të jenë më shumë!</li>
           <li><strong>Shansi i fundit.</strong> Nëse imposteri kapet, mund të thotë fjalën e civilëve. Nëse e gjen, imposterët fitojnë!</li>
         </ol>
         <div class="rules-points">
